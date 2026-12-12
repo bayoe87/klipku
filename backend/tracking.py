@@ -300,17 +300,34 @@ def _box(cx, cy, face_h, ratio, src_w, src_h, scale_face=2.8, full_height=False)
     return _fit(w, h, cx * src_w - w / 2, cy * src_h - h * 0.38, src_w, src_h)
 
 
-def layout_segments(analysis, ratio, src_w, src_h, allow_dual=True):
+def layout_segments(analysis, ratio, src_w, src_h, allow_dual=True, people=2):
     """Ubah analisis jadi segmen render: [{s,e,kind,boxes:[(w,h,x,y),...]}].
 
-    ratio = W/H output. kind: single (1 kotak) | dual (2 kotak, atas-bawah).
+    ratio = W/H output. kind: single (1 kotak) | dual (2 kotak, atas-bawah) |
+    multi (3 kolom atau grid 2x2 untuk podcast banyak orang).
     """
+    want = 4 if int(people or 2) >= 4 else (3 if int(people or 2) == 3 else 2)
     segs = []
     single_w_frac = min(1.0, src_h * ratio / src_w)  # lebar kotak tinggi-penuh relatif frame
     prev = None
     for sh in analysis["shots"]:
         tr = sh["tracks"]
-        if len(tr) >= 2 and allow_dual:
+        n = min(want, len(tr))
+        if n >= 3:
+            # podcast multi-orang: 3 = 3 panel bertumpuk, 4+ = grid 2x2
+            rows, cols = (3, 1) if n == 3 else (2, 2)
+            ts = sorted(tr, key=lambda t: t["h"], reverse=True)[:n]
+            ts.sort(key=lambda t: t["cy"])
+            rows_list = [ts[i * cols:(i + 1) * cols] for i in range(rows)]
+            for r in rows_list:
+                r.sort(key=lambda t: t["cx"])
+            ordered = [t for r in rows_list for t in r]
+            cell_ratio = ratio * rows / cols
+            segs.append({"s": sh["s"], "e": sh["e"], "kind": "multi",
+                         "layout": "col3" if n == 3 else "grid2x2",
+                         "boxes": [_box(t["cx"], t["cy"], t["h"], cell_ratio, src_w, src_h)
+                                   for t in ordered]})
+        elif len(tr) >= 2 and allow_dual:
             a, b = sorted(tr[:2], key=lambda t: t["cx"])
             if b["cx"] - a["cx"] + max(a["w"], b["w"]) <= single_w_frac * 0.92:
                 # dua wajah muat dalam satu crop tinggi-penuh: crop di tengah keduanya

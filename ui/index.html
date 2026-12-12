@@ -524,21 +524,13 @@
                 <svg viewBox="0 0 64 64" aria-hidden="true"><rect class="fr" x="4" y="18" width="56" height="28" rx="4"/><path class="hl" d="M28 27v10l8-5z"/></svg>
                 <b>Landscape</b><small>Tetap 16:9.</small>
               </button>
-              <button role="radio" data-v="original" aria-checked="false">
-                <svg viewBox="0 0 64 64" aria-hidden="true"><rect class="fr" x="4" y="18" width="56" height="28" rx="4"/><path class="hl" d="M18 18l6 6-6 6M28 30h14"/></svg>
-                <b>Original</b><small>Potongan asli, tanpa overlay.</small>
-              </button>
               <button role="radio" data-v="gaming916" aria-checked="false">
                 <svg viewBox="0 0 64 64" aria-hidden="true"><rect class="fr" x="20" y="4" width="24" height="56" rx="4"/><line class="ln" x1="20" y1="26" x2="44" y2="26"/><circle class="hl" cx="32" cy="15" r="5"/><path class="hl" d="M25 46h14M32 39v14"/></svg>
                 <b>Gaming</b><small>Facecam atas + gameplay.</small>
               </button>
             </div>
-            <div class="row gap-l mt wrap">
-              <label class="switch"><input type="checkbox" id="edt-face" checked><span class="sw"></span>Ikuti wajah</label>
-              <label class="switch"><input type="checkbox" id="edt-subs" checked><span class="sw"></span>Subtitle</label>
             </div>
-            </div>
-            <div class="ez-sect" id="edt-p-template">
+            <div class="ez-sect hidden" id="edt-p-template">
               <div class="ez-sect-lbl">Template</div>
               <div class="edt-tpl-scroll" id="edt-tpl-grid"></div>
               <div class="row wrap gap-s mt">
@@ -553,8 +545,32 @@
                 </select>
               </div>
             </div>
+            <div class="ez-sect hidden" id="edt-feat-face916">
+              <div class="ez-sect-lbl">9:16 · Ikuti wajah &amp; Podcast</div>
+              <label class="switch"><input type="checkbox" id="edt-face" checked><span class="sw"></span>Ikuti wajah</label>
+              <div class="ez-sect-lbl" style="margin-top:10px">Jumlah orang</div>
+              <div class="seg" id="edt-people" role="radiogroup" aria-label="Jumlah orang">
+                <button type="button" data-v="2" class="on" role="radio" aria-checked="true">2 orang</button>
+                <button type="button" data-v="3" role="radio" aria-checked="false">3 orang</button>
+                <button type="button" data-v="4" role="radio" aria-checked="false">4+ orang</button>
+              </div>
+            </div>
+            <div class="ez-sect hidden" id="edt-feat-blur916">
+              <div class="ez-sect-lbl">Blur BG · Tingkat blur</div>
+              <div class="seg" id="edt-blur" role="radiogroup" aria-label="Tingkat blur">
+                <button type="button" data-v="12" role="radio" aria-checked="false">Biasa</button>
+                <button type="button" data-v="20" class="on" role="radio" aria-checked="true">Sedang</button>
+                <button type="button" data-v="32" role="radio" aria-checked="false">Kuat</button>
+                <button type="button" data-v="48" role="radio" aria-checked="false">Sangat</button>
+              </div>
+            </div>
+            <div class="ez-sect hidden" id="edt-feat-gaming916">
+              <div class="ez-sect-lbl">Gaming · Posisi panel</div>
+              <label class="switch"><input type="checkbox" id="edt-gameswap"><span class="sw"></span>Balik posisi — gameplay di atas, wajah di bawah</label>
+            </div>
             <div class="ez-sect" id="edt-p-sub">
               <div class="ez-sect-lbl">Subtitle</div>
+              <label class="switch"><input type="checkbox" id="edt-subs" checked><span class="sw"></span>Tampilkan subtitle</label>
               <div class="presets compact" id="edt-presets" role="radiogroup" aria-label="Gaya caption"></div>
               <div class="style-grid">
                 <label class="lbl" for="edt-sub-font">Font subtitle
