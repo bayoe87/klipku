@@ -6588,6 +6588,14 @@ async function loadOutdir() {
   try { await api('/api/history/resync', { method: 'POST' }); } catch { /* abaikan */ }
 }
 
+// Hanya 1 media yang boleh berbunyi: saat satu video/audio diputar,
+// semua media lain langsung dijeda.
+document.addEventListener('play', (e) => {
+  document.querySelectorAll('video, audio').forEach((m) => {
+    if (m !== e.target && !m.paused) m.pause();
+  });
+}, true);
+
 async function init() {
   if (isWeb) {
     document.querySelectorAll('.desktop-only').forEach((node) => node.classList.add('hidden'));
