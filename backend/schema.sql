@@ -85,7 +85,7 @@ CREATE TABLE clips (
   hook_title    TEXT NOT NULL,
   title_options TEXT NOT NULL DEFAULT '[]' CHECK (json_valid(title_options)), -- 5 opsi judul AI, terurut terbaik dulu
   format        TEXT NOT NULL DEFAULT 'face916'
-    CHECK (format IN ('face916','blurbg916','square','landscape','gaming916','template916')),
+    CHECK (format IN ('face916','blurbg916','square','landscape','gaming916','template916','original')),
   face_tracking INTEGER NOT NULL DEFAULT 1 CHECK (face_tracking IN (0,1)),
   subtitle_on   INTEGER NOT NULL DEFAULT 1 CHECK (subtitle_on IN (0,1)),
   title_overlay INTEGER NOT NULL DEFAULT 0 CHECK (title_overlay IN (0,1)), -- judul hook tampil 3 dtk pertama

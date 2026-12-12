@@ -141,9 +141,9 @@ def _migrate(c):
 
 
 def _migrate_clips_format(c):
-    """Bangun ulang tabel clips bila CHECK format-nya belum memuat 'template916'."""
+    """Bangun ulang tabel clips bila CHECK format-nya belum memuat 'original'."""
     row_ = c.execute("SELECT sql FROM sqlite_master WHERE type='table' AND name='clips'").fetchone()
-    if not row_ or not row_[0] or "'template916'" in row_[0]:
+    if not row_ or not row_[0] or "'original'" in row_[0]:
         return
     c.commit()
     c.execute("PRAGMA foreign_keys = OFF")
@@ -163,8 +163,9 @@ def _migrate_clips_format(c):
               heat_score    INTEGER NOT NULL DEFAULT 0 CHECK (heat_score BETWEEN 0 AND 100),
               reason        TEXT,
               hook_title    TEXT NOT NULL,
+              title_options TEXT NOT NULL DEFAULT '[]' CHECK (json_valid(title_options)),
               format        TEXT NOT NULL DEFAULT 'face916'
-                CHECK (format IN ('face916','blurbg916','square','landscape','gaming916','template916')),
+                CHECK (format IN ('face916','blurbg916','square','landscape','gaming916','template916','original')),
               face_tracking INTEGER NOT NULL DEFAULT 1 CHECK (face_tracking IN (0,1)),
               subtitle_on   INTEGER NOT NULL DEFAULT 1 CHECK (subtitle_on IN (0,1)),
               title_overlay INTEGER NOT NULL DEFAULT 0 CHECK (title_overlay IN (0,1)),
@@ -179,6 +180,13 @@ def _migrate_clips_format(c):
               gaming_split  REAL NOT NULL DEFAULT 0.40 CHECK (gaming_split BETWEEN 0.25 AND 0.60),
               gaming_crop   TEXT NOT NULL DEFAULT '{}' CHECK (json_valid(gaming_crop)),
               resolution    TEXT NOT NULL DEFAULT '1080p' CHECK (resolution IN ('720p','1080p','2k','4k')),
+              source_channel TEXT,
+              needs_review  INTEGER NOT NULL DEFAULT 0 CHECK (needs_review IN (0,1)),
+              title_pending INTEGER NOT NULL DEFAULT 0 CHECK (title_pending IN (0,1)),
+              manual_title  TEXT,
+              src_path      TEXT,
+              src_dur       REAL,
+              local_words   TEXT NOT NULL DEFAULT '',
               status        TEXT NOT NULL DEFAULT 'pending'
                 CHECK (status IN ('pending','tracking','rendering','done','failed','cancelled')),
               error         TEXT,
