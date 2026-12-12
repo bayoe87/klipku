@@ -1734,7 +1734,7 @@ async function loadHistorySoft() {
 // ---------- Edit: studio 3 zona — strip thumbnail, preview utama, panel kontrol + cover ----------
 
 const EDT = {
-  sid: null, session: null, clips: [], active: null, srcMode: 'src',
+  sid: null, session: null, clips: [], active: null, frameWH: null,
   format: 'template916', face: true, subs: true, styleId: null,
   uniTpl: '', uniTpls: [], customStyleId: null,
   hookSec: 3, trans: 'fade', sound: 'none',
@@ -1779,7 +1779,6 @@ async function openEdit(sid, clipId) {
   const st = $('edt-src-title');
   if (st) { st.textContent = s.title || s.source_url || 'Video sumber'; st.title = st.textContent; }
   edtHeadSync();
-  edtSrcModeSync();
   show('edit');
   renderEditStrip();
   edtLoadVideo();
@@ -1804,12 +1803,6 @@ function edtHeadSync() {
     `${EDT.clips.filter((x) => x.status === 'done').length} klip siap`]
     .filter(Boolean).join(' · ');
 }
-
-function edtSrcModeSync() {
-  document.querySelectorAll('#edt-src-mode button').forEach((b) => {
-    b.classList.toggle('on', b.dataset.m === EDT.srcMode);
-  });
-}
 // klip 'done' atau 'failed' yang masih punya file output bisa dipilih & dirender ulang
 function edtClipReady(c) { return !!c && (c.status === 'done' || (c.status === 'failed' && !!c.output_path)); }
 
@@ -1832,8 +1825,6 @@ function renderEditStrip() {
       const v = $('edt-video'); if (v) v.pause();
       const rv = $('edt-result'); if (rv) rv.pause();
       EDT.active = c.id;
-      EDT.srcMode = 'clip';
-      edtSrcModeSync();
       edtHeadSync();
       renderEditStrip();
       edtLoadVideo();
@@ -1874,13 +1865,8 @@ function edtLoadVideo() {
   const v = $('edt-video');
   if (!v) return;
   v.pause();
-  if (EDT.srcMode === 'src') {
-    if (!EDT.sid) return;
-    v.src = `${media(`/sessions/${EDT.sid}/source`)}&v=${Date.now()}`;
-    const sh = $('edt-stage-hint');
-    if (sh) sh.textContent = 'Video asli — sumber sesi.';
-    return;
-  }
+  EDT.frameWH = null;
+  edtFrameRatioApply();
   if (!edtClipReady(c)) {
     v.removeAttribute('src');
     try { v.load(); } catch { /* abaikan */ }
@@ -1915,23 +1901,38 @@ function _bg(elm, url, extraCls) {
   }
 }
 
+function edtFrameRatioApply() {
+  const frame = $('edt-frame');
+  if (!frame) return;
+  const r = EDT.frameWH;
+  if (r && r.w && r.h) {
+    frame.style.aspectRatio = `${r.w} / ${r.h}`;
+    frame.style.width = `min(100%, calc(72vh * ${r.w} / ${r.h}))`;
+  } else {
+    frame.style.aspectRatio = '';
+    frame.style.width = '';
+  }
+}
+
 function edtPreviewSync() {
   const frame = $('edt-frame');
   if (!frame || !EDT.sid) return;
   frame.className = `edt-frame ${EDT_FMT_CLS[EDT.format] || 'f-face'}`;
+  edtFrameRatioApply();
   scheduleEditSave();
 }
 
-const edtSrcModeBox = $('edt-src-mode');
-if (edtSrcModeBox) {
-  edtSrcModeBox.addEventListener('click', (ev) => {
-    const b = ev.target.closest('button[data-m]');
-    if (!b || b.dataset.m === EDT.srcMode) return;
-    EDT.srcMode = b.dataset.m;
-    edtSrcModeSync();
-    edtLoadVideo();
+(function () {
+  const v = $('edt-video');
+  if (!v) return;
+  v.addEventListener('loadedmetadata', () => {
+    if (v.videoWidth && v.videoHeight) {
+      EDT.frameWH = { w: v.videoWidth, h: v.videoHeight };
+      edtFrameRatioApply();
+    }
   });
-}
+  v.addEventListener('emptied', () => { EDT.frameWH = null; edtFrameRatioApply(); });
+})();
 
 const edtFmt = choice('edt-format', (v) => { EDT.format = v; edtTplRender(); edtPreviewSync(); });
 $('edt-face').addEventListener('change', () => { EDT.face = $('edt-face').checked; edtPreviewSync(); });
@@ -2008,7 +2009,6 @@ function edtSubOptsSync(st) {
 
 function edtControlsSync() {
   if (!EDT.sid) return;
-  edtSrcModeSync();
   edtFmt.set(EDT.format);
   $('edt-face').checked = EDT.face;
   $('edt-subs').checked = EDT.subs;
