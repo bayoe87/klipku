@@ -237,7 +237,13 @@ function syncProcProgress(d) {
   RUN.pct = p.pct || 0;
   RUN.detail = p.detail || '';
   RUN.start = RUN.start || (d.created_at ? new Date(d.created_at).getTime() / 1000 : null);
-  RUN.end = RUNNING.includes(RUN.stage) ? null : RUN.end;
+  if (RUNNING.includes(RUN.stage)) {
+    RUN.end = null;
+  } else if (!RUN.end) {
+    // Terminal (done/gagal/batal): bekukan waktu di updated_at sesi —
+    // tanpa ini timer terus berjalan walau proses sudah 100%.
+    RUN.end = d.updated_at ? new Date(d.updated_at).getTime() / 1000 : Date.now() / 1000;
+  }
   drawProgress(d);
   // Log teknis: muat sekali per sesi
   const pre = $('s-log');
