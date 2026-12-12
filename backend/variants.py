@@ -22,7 +22,7 @@ _active = {}
 _progress = {}
 
 
-Format = Literal["face916", "gaming916", "blurbg916", "square", "landscape", "template916"]
+Format = Literal["face916", "gaming916", "blurbg916", "square", "landscape", "template916", "original"]
 Resolution = Literal["720p", "1080p", "2k", "4k"]
 
 

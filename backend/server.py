@@ -592,7 +592,7 @@ class SessionIn(BaseModel):
     auto_full: bool = False
 
 
-FORMATS = {"face916", "blurbg916", "square", "landscape", "gaming916", "template916"}
+FORMATS = {"face916", "blurbg916", "square", "landscape", "gaming916", "template916", "original"}
 CLIP_DURATIONS = {"30", "60", "90", "30-60", "60-90"}
 SUBTITLE_LANGS = {"", "id", "en", "ms", "ja", "ko"}
 

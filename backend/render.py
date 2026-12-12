@@ -166,6 +166,9 @@ def format_layout(fmt, src_w, src_h, W, H, gaming_split=0.50, analysis=None, gam
     """Koordinat crop (w,h,x,y) dan tinggi panel dalam piksel output untuk editor dan FFmpeg."""
     opts = framing or {}
     mode = opts.get("mode", "auto")
+    if fmt == "original":
+        # Potongan mentah: frame penuh resolusi sumber, tanpa crop/overlay.
+        return [{"s": 0.0, "e": 0.0, "kind": "single", "boxes": [(src_w, src_h, 0, 0)]}]
     if fmt == "template916":
         # Template Frame: latar = gambar template, video 16:9 fit-lebar di area
         # atas yang aman; judul/sumber/branding dirender di overlay_graph.
@@ -1449,7 +1452,7 @@ def render_clip(src: Path, src_w, src_h, clip: dict, words, out_path: Path, work
     import json
 
     fmt = clip["format"]
-    W, H = out_size(fmt, clip["resolution"])
+    W, H = (even(src_w), even(src_h)) if fmt == "original" else out_size(fmt, clip["resolution"])
     gc = json.loads(clip.get("gaming_crop") or "{}")
     segs = clip_segments(clip, source_dur)
     multi = len(segs) >= 2
@@ -1527,8 +1530,8 @@ def render_preview(src, src_w, src_h, clip, words, timestamp, work, job, style, 
     """Render satu frame pada timestamp output dengan ASS dan watermark ekspor."""
     import json
 
-    W, H = out_size(clip["format"], clip["resolution"])
     fmt = clip["format"]
+    W, H = (even(src_w), even(src_h)) if fmt == "original" else out_size(fmt, clip["resolution"])
     gc = json.loads(clip.get("gaming_crop") or "{}")
     split = clip.get("gaming_split", 0.50)
     segs = clip_segments(clip, source_dur)

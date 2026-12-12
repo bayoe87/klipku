@@ -30,7 +30,7 @@ let es = null; // EventSource progres
 let settingsCache = null;
 let ready = { ok: false, missing: [] };
 
-const FORMAT_LABEL = { face916: 'Face 9:16', gaming916: 'Gaming', blurbg916: 'Blur BG', template916: 'Template Frame', square: 'Square', landscape: 'Landscape' };
+const FORMAT_LABEL = { face916: 'Face 9:16', gaming916: 'Gaming', blurbg916: 'Blur BG', template916: 'Template Frame', square: 'Square', landscape: 'Landscape', original: 'Asli' };
 const STAGES = ['fetch', 'transcribe', 'detect', 'render'];
 const STAGE_LABEL = { queued: 'Menunggu antrian', fetch: 'Ambil video', transcribe: 'Transkrip', detect: 'Cari momen', render: 'Render', done: 'Selesai', error: 'Gagal', cancelled: 'Dibatalkan' };
 // bobot tiap tahap terhadap total progres (render paling lama)
@@ -828,6 +828,7 @@ let toolPoll = null;
 let toolBusy = false;
 let TOOL_QUEUE = [];    // antrian {kind,url} untuk multi-link
 let TOOL_SUMMARY = [];  // ringkasan job yang sudah selesai
+let TOOL_ALL_URLS = []; // semua link pada antrean berjalan
 
 function toolFirstUrl() {
   const lines = parseUrlLines();
@@ -864,11 +865,7 @@ function toolResultNode(st) {
         `${i + 1}. ${fmtToolTime(m.start_s)}–${fmtToolTime(m.end_s)}  ${m.title || '(tanpa judul)'}${m.score != null ? `  · skor ${m.score}` : ''}`));
     });
     box.append(ul);
-    box.append(el('button', {
-      class: 'primary sm mt-s', type: 'button',
-      title: 'Buat sesi klip dari link di kotak — video & transkrip memakai cache, tanpa unduh ulang',
-      onclick: () => { const b = $('run'); if (b) b.click(); },
-    }, 'Buat klip dari video ini →'));
+    box.append(el('div', { class: 'hint' }, 'Sesi klip potongan asli dibuat otomatis setelah semua link selesai.'));
   } else if (st.kind === 'transcribe') {
     box.append(el('div', {}, `Transkrip selesai: ${r.words} kata · ${fmtToolTime(r.duration)} · bahasa ${r.language || '-'}`));
     if (r.text) box.append(el('pre', { class: 'tool-text' }, r.text.slice(0, 3000)));
@@ -946,6 +943,35 @@ async function pollTool(jid) {
         try { await startToolJob(next.kind, next.url); return; }
         catch (e) { toast(e.message, true); }
       }
+      // Semua link selesai -> otomatis buat klip potongan asli (format Original)
+      // supaya hasilnya muncul di halaman Hasil video.
+      if (st.kind === 'full' && TOOL_ALL_URLS.length) {
+        const urls = TOOL_ALL_URLS.slice();
+        TOOL_ALL_URLS = [];
+        toolBusy = false;
+        toolPoll = null;
+        document.querySelectorAll('#tool-btns button').forEach((b) => { b.disabled = false; });
+        try {
+          const body = urls.length > 1 ? { urls } : { url: urls[0] };
+          Object.assign(body, {
+            clip_count: Math.max(1, Math.min(20, parseInt($('count')?.value || 5, 10) || 5)),
+            clip_duration: durChoice.get() || '30-60',
+            format: 'original', resolution: $('res')?.value || '1080p',
+            subtitle_on: false, language: $('lang')?.value || null,
+          });
+          const s = await api('/sessions', { method: 'POST', body });
+          TOOL_SUMMARY.push('⚙ Membuat klip potongan asli…');
+          renderToolOut({ kind: 'full', status: 'done', pct: 100, log: [], result: null });
+          toast(`${urls.length > 1 ? urls.length + ' sesi' : 'Sesi'} klip dibuat — diproses di halaman Proses.`);
+          show('process');
+          pollActive();
+          return;
+        } catch (e) {
+          TOOL_SUMMARY.push(`✗ Gagal membuat klip: ${e.message}`);
+          renderToolOut(st);
+          toast(e.message, true);
+        }
+      }
       toolBusy = false;
       toolPoll = null;
       document.querySelectorAll('#tool-btns button').forEach((b) => { b.disabled = false; });
@@ -969,6 +995,7 @@ Object.entries(TOOL_KIND).forEach(([id, kind]) => {
     if (!urls.length) return toast('Tempel link video dulu.', true);
     toolBusy = true;
     TOOL_QUEUE = urls.slice(1).map((u) => ({ kind, url: u }));
+    TOOL_ALL_URLS = urls.slice();
     TOOL_SUMMARY = [];
     document.querySelectorAll('#tool-btns button').forEach((b) => { b.disabled = true; });
     const out = $('tool-out');
