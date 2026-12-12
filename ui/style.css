@@ -3065,8 +3065,8 @@ html[data-theme="crimson"] #create-presets .nm, html[data-theme="crimson"] #ed-p
 .ez-rp-strip { flex: none; display: flex; flex-direction: column; gap: 6px; min-height: 0; }
 .ez-rp-strip .edt-strip {
   flex: none; height: clamp(240px, 48vh, 460px); overflow-y: auto; overflow-x: hidden;
-  display: flex; flex-direction: column; align-items: stretch; gap: 3px;
-  padding: 2px 4px 4px 2px;
+  display: flex; flex-direction: column; align-items: stretch; gap: 1px;
+  padding: 1px 4px 2px 2px;
   scrollbar-width: thin;
 }
 .ez-rp-strip .edt-pick {
