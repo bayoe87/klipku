@@ -2898,7 +2898,7 @@ html[data-theme="crimson"] #create-presets .nm, html[data-theme="crimson"] #ed-p
 .upcm-btn small { font-weight: 500; color: var(--muted); font-size: 11px; }
 
 /* ---------- Edit: preview berjejer + 3 kontrol kompak ---------- */
-#view-edit.view.on { display: flex; flex-direction: column; height: auto; max-width: 1280px; overflow-y: auto; overflow-x: hidden; padding-bottom: 28px; gap: 10px; }
+#view-edit.view.on { display: flex; flex-direction: column; height: auto; max-width: 1280px; overflow-y: visible; overflow-x: hidden; padding-bottom: 28px; gap: 10px; }
 .edv-head { flex: none; }
 .edv-head h1 { margin-bottom: 2px; font-size: 26px; }
 .edit-strip {
