@@ -3063,7 +3063,7 @@ html[data-theme="crimson"] #create-presets .nm, html[data-theme="crimson"] #ed-p
 .ez-rightpanel .edt-frame-wrap { flex: none; }
 .ez-rp-strip { flex: none; display: flex; flex-direction: column; gap: 6px; min-height: 0; }
 .ez-rp-strip .edt-strip {
-  flex: none; height: clamp(200px, 42vh, 420px); overflow-y: auto; overflow-x: hidden;
+  flex: none; height: clamp(150px, 28vh, 300px); overflow-y: auto; overflow-x: hidden;
   display: flex; flex-direction: column; align-items: stretch; gap: 6px;
   padding: 2px 4px 8px 2px;
   scroll-snap-type: y proximity; scrollbar-width: thin;
@@ -3271,14 +3271,14 @@ html[data-theme="crimson"] #create-presets .nm, html[data-theme="crimson"] #ed-p
 .edt-frame {
   position: relative; overflow: hidden; background: #000; border-radius: 12px;
   box-shadow: 0 10px 34px rgba(0,0,0,0.55); flex: none;
-  width: min(100%, calc(44vh * 9 / 16)); height: auto; max-height: 44vh;
+  width: min(100%, calc(34vh * 9 / 16)); height: auto; max-height: 34vh;
   aspect-ratio: 9 / 16;
 }
 .edt-frame.f-land {
-  width: min(100%, calc(44vh * 16 / 9)); aspect-ratio: 16 / 9;
+  width: min(100%, calc(34vh * 16 / 9)); aspect-ratio: 16 / 9;
 }
 .edt-frame.f-square {
-  width: min(100%, 44vh); aspect-ratio: 1 / 1;
+  width: min(100%, 34vh); aspect-ratio: 1 / 1;
 }
 .ez-face-slots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .ez-face-slot {
