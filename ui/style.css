@@ -3412,3 +3412,10 @@ html[data-theme="crimson"] #create-presets .nm, html[data-theme="crimson"] #ed-p
   .ez-result-box { height: 284px; }
   .ez-thumb-box { height: 284px; }
 }
+
+/* Judul bar disembunyikan (titleBarStyle hidden) — area sidebar & header view jadi drag region */
+.side { -webkit-app-region: drag; }
+.side button, .side a, .side input, .side select, .side textarea, .side label,
+.side .switch, .side summary { -webkit-app-region: no-drag; }
+.view-head { -webkit-app-region: drag; }
+.view-head button, .view-head input, .view-head select, .view-head a { -webkit-app-region: no-drag; }

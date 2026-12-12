@@ -106,6 +106,8 @@ function createWindow() {
     width: 1100,
     height: 760,
     title: 'Crazy Upload',
+    titleBarStyle: 'hidden',
+    titleBarOverlay: { color: '#070b12', symbolColor: '#cbd5e1', height: 34 },
     backgroundColor: '#070b12',
     icon: path.join(__dirname, '..', 'ui', 'assets', 'icon-64.png'),
     webPreferences: {
