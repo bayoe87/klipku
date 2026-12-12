@@ -3220,7 +3220,7 @@ html[data-theme="crimson"] #create-presets .nm, html[data-theme="crimson"] #ed-p
   aspect-ratio: 9 / 16;
 }
 .edt-frame.f-land {
-  width: min(720px, 100%); height: auto; min-height: 0; max-height: none;
+  width: min(780px, 100%); height: auto; min-height: 0; max-height: none;
   aspect-ratio: 16 / 9;
 }
 .edt-frame.f-square {
