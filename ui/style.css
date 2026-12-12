@@ -3067,8 +3067,8 @@ html[data-theme="crimson"] #create-presets .nm, html[data-theme="crimson"] #ed-p
   display: flex; flex-direction: row; flex-wrap: wrap; align-content: flex-start; gap: 8px;
   padding: 2px 4px 8px 2px;
 }
-.ez-rp-strip .edt-pick { flex: 0 0 calc(50% - 4px); width: auto; }
-.ez-rp-strip .edt-pick-thumb img { height: 72px; }
+.ez-rp-strip .edt-pick { flex: 0 0 100%; width: 100%; }
+.ez-rp-strip .edt-pick-thumb img { height: 96px; }
 .ez-card {
   display: flex; flex-direction: row; gap: 14px; align-items: stretch;
   padding: 12px; border-radius: 14px; min-height: 0; min-width: 0;

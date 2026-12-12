@@ -1859,6 +1859,9 @@ function renderEditStrip() {
   }
   renderClipPanels();
   edtStripCenter();
+  box.querySelectorAll('.edt-pick-thumb img').forEach((im) => {
+    if (!im.complete) im.addEventListener('load', edtStripCenter, { once: true });
+  });
 }
 
 function edtStripCenter() {
