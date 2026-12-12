@@ -3030,10 +3030,19 @@ html[data-theme="crimson"] #create-presets .nm, html[data-theme="crimson"] #ed-p
 
 /* ---------- Edit studio 3 zona ---------- */
 /* ===== Edit: studio 3 zona ===== */
-.ez-top {
-  flex: none; min-height: 0; display: grid; grid-template-columns: auto 1fr auto;
-  gap: 14px; align-items: stretch; overflow: hidden; margin-top: 0; padding-top: 0;
+.ez-split {
+  flex: none; min-height: 0; display: flex; gap: 16px; align-items: flex-start;
+  margin-top: 0; padding-top: 0;
 }
+.ez-leftcol {
+  flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px;
+}
+.ez-rightcol {
+  flex: 0 0 clamp(300px, 44%, 620px); position: sticky; top: 10px;
+  align-self: flex-start; display: flex; align-items: center; justify-content: center;
+  min-height: 300px; padding: 8px 0;
+}
+.ez-rightcol .edt-frame-wrap { width: 100%; }
 .ez-card {
   display: flex; flex-direction: row; gap: 14px; align-items: stretch;
   padding: 12px; border-radius: 14px; min-height: 0; min-width: 0;
@@ -3222,16 +3231,14 @@ html[data-theme="crimson"] #create-presets .nm, html[data-theme="crimson"] #ed-p
 .edt-frame {
   position: relative; overflow: hidden; background: #000; border-radius: 12px;
   box-shadow: 0 10px 34px rgba(0,0,0,0.55); flex: none;
-  width: 190px; height: 338px; min-height: 338px; max-height: 338px;
+  width: min(100%, calc(72vh * 9 / 16)); height: auto; max-height: 72vh;
   aspect-ratio: 9 / 16;
 }
 .edt-frame.f-land {
-  width: min(780px, 100%); height: auto; min-height: 0; max-height: none;
-  aspect-ratio: 16 / 9;
+  width: min(100%, calc(72vh * 16 / 9)); aspect-ratio: 16 / 9;
 }
 .edt-frame.f-square {
-  width: auto; height: 338px; min-height: 338px; max-height: 338px;
-  aspect-ratio: 1 / 1;
+  width: min(100%, 72vh); aspect-ratio: 1 / 1;
 }
 .ez-face-slots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .ez-face-slot {
@@ -3405,8 +3412,9 @@ html[data-theme="crimson"] #create-presets .nm, html[data-theme="crimson"] #ed-p
 }
 .edt-sec .row.wrap { flex: none; }
 .edt-sec .row.wrap .ghost.sm { font-size: 10px; padding: 4px 8px; }
-@media (max-width: 1200px) {
-  .ez-top { grid-template-columns: 1fr; }
+@media (max-width: 900px) {
+  .ez-split { flex-direction: column; }
+  .ez-rightcol { position: static; flex: none; width: 100%; min-height: 0; padding: 0; }
   .ez-card { flex-direction: column; }
   .ez-card.ez-left, .ez-card.ez-thcard { height: auto; min-height: 0; max-height: none; }
   .ez-main, .ez-list, .ez-thumbcol, .ez-opts, .ez-resultcol { width: auto; flex: none; }
@@ -3422,6 +3430,7 @@ html[data-theme="crimson"] #create-presets .nm, html[data-theme="crimson"] #ed-p
   .ez-bottom { height: auto; grid-template-columns: 1fr; }
   .ez-bottom .panel { min-height: 220px; height: auto; }
   .ez-thumb-box canvas, .edt-frame, .ez-result-box video { width: 160px; height: 284px; }
+  .edt-frame { height: auto; max-height: none; }
   .ez-result-box { height: 284px; }
   .ez-thumb-box { height: 284px; }
 }
