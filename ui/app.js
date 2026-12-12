@@ -826,6 +826,8 @@ const trChoice = choice('trprov', () => {});
 const TOOL_KIND = { 'tool-full': 'full' };
 let toolPoll = null;
 let toolBusy = false;
+let TOOL_QUEUE = [];    // antrian {kind,url} untuk multi-link
+let TOOL_SUMMARY = [];  // ringkasan job yang sudah selesai
 
 function toolFirstUrl() {
   const lines = parseUrlLines();
@@ -888,26 +890,57 @@ function toolStatusNode(st) {
   return box;
 }
 function renderToolOut(st) {
+  const mk = (box) => {
+    for (const s of TOOL_SUMMARY) box.append(el('div', { class: 'hint' }, s));
+    box.append(toolStatusNode(st));
+    return box;
+  };
   const out = $('tool-out');
   if (out) {
     out.classList.remove('hidden');
     out.textContent = '';
-    out.append(toolStatusNode(st));
+    mk(out);
   }
   // Panel yang sama juga tampil di halaman Proses selama job berjalan
   const live = $('tool-live-body');
   const panel = $('tool-live-panel');
   if (live && panel) {
     live.textContent = '';
-    live.append(toolStatusNode(st));
+    mk(live);
     panel.classList.remove('hidden');
   }
+}
+async function startToolJob(kind, url) {
+  const r = await api(`/api/tools/${kind}`, {
+    method: 'POST',
+    body: { url, language: $('lang') ? ($('lang').value || null) : null,
+            clip_count: parseInt($('count')?.value || 5, 10) || 5,
+            clip_duration: (durChoice.get() || '30-60'),
+            prompt: (focusPrompt() || null) },
+  });
+  pollTool(r.job);
+}
+function toolSummaryLine(st) {
+  const r = st.result || {};
+  const name = r.title || st.kind || '';
+  if (st.status === 'done') {
+    if (st.kind === 'full') return `✓ ${name} — ${r.count ?? '?'} momen`;
+    return `✓ ${name} — selesai`;
+  }
+  return `✗ ${name} — ${st.error || st.status}`;
 }
 async function pollTool(jid) {
   try {
     const st = await api(`/api/tools/${jid}`);
     renderToolOut(st);
     if (['done', 'error', 'cancelled'].includes(st.status)) {
+      TOOL_SUMMARY.push(toolSummaryLine(st));
+      if (TOOL_QUEUE.length) {
+        const next = TOOL_QUEUE.shift();
+        renderToolOut({ kind: next.kind, status: 'running', pct: 0, log: [`Berikutnya: ${next.url}`], result: null });
+        try { await startToolJob(next.kind, next.url); return; }
+        catch (e) { toast(e.message, true); }
+      }
       toolBusy = false;
       toolPoll = null;
       document.querySelectorAll('#tool-btns button').forEach((b) => { b.disabled = false; });
@@ -926,24 +959,21 @@ Object.entries(TOOL_KIND).forEach(([id, kind]) => {
   if (!btn) return;
   btn.addEventListener('click', async () => {
     if (toolBusy) return;
-    const url = toolFirstUrl();
-    if (!url) return toast('Tempel link video dulu.', true);
+    // Semua baris link diproses berurutan — bukan hanya yang pertama.
+    const urls = parseUrlLines();
+    if (!urls.length) return toast('Tempel link video dulu.', true);
     toolBusy = true;
+    TOOL_QUEUE = urls.slice(1).map((u) => ({ kind, url: u }));
+    TOOL_SUMMARY = [];
     document.querySelectorAll('#tool-btns button').forEach((b) => { b.disabled = true; });
     const out = $('tool-out');
-    if (out) { out.classList.remove('hidden'); out.textContent = 'Memulai…'; }
+    if (out) { out.classList.remove('hidden'); out.textContent = urls.length > 1 ? `Memproses ${urls.length} video berurutan…` : 'Memulai…'; }
     try {
-      const r = await api(`/api/tools/${kind}`, {
-        method: 'POST',
-        body: { url, language: $('lang') ? ($('lang').value || null) : null,
-                clip_count: parseInt($('count')?.value || 5, 10) || 5,
-                clip_duration: (durChoice.get() || '30-60'),
-                prompt: (focusPrompt() || null) },
-      });
-      pollTool(r.job);
+      await startToolJob(kind, urls[0]);
       show('process'); // pindah ke halaman Proses — progres & hasil tampil di sana
     } catch (e) {
       toolBusy = false;
+      TOOL_QUEUE = [];
       document.querySelectorAll('#tool-btns button').forEach((b) => { b.disabled = false; });
       toast(e.message, true);
     }
