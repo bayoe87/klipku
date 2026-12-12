@@ -272,7 +272,15 @@ async function loadProcess() {
     };
     const focus = details.find(isRunning) || details[0];
     if (focus) syncProcProgress(focus);
-    updateProcNext(details.length > 0 && !details.some(isRunning));
+    const allDone = details.length > 0 && !details.some(isRunning);
+    updateProcNext(allDone);
+    const nxTitle = $('proc-next-title');
+    if (nxTitle) {
+      const last = details[0];
+      nxTitle.textContent = allDone && last
+        ? `Terakhir diproses: ${last.title || last.source_url || last.source_path || '-'}`
+        : '';
+    }
     if (window.klipku) klipku.setPowerSave(details.some(isRunning));
     for (const d of details) {
       const clips = d.clips || [];

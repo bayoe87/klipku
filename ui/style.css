@@ -567,6 +567,7 @@ button.sm { padding: 6px 12px; font-size: 13px; border-radius: 8px; }
 .proc-next { margin-top: 14px; display: flex; flex-direction: column; gap: 6px; align-items: center; }
 .proc-next .hint { font-size: 12px; }
 .proc-auto { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; }
+.proc-next-title { max-width: 640px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Panel 4-9 halaman Download Momen disimpan tapi disembunyikan — hapus rule ini untuk menampilkan lagi */
 #view-create .panel.dm-extra { display: none; }
