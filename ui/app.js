@@ -2052,13 +2052,36 @@ $('edt-sub-lang').disabled = true;
   if (n) n.addEventListener('input', edtPreviewSync);
 });
 
+const TPL_COLOR_HEX = {
+  'abu abu': '#9aa0a6', biru: '#3b82f6', 'biru tua': '#1d4ed8',
+  hijau: '#22c55e', 'hijau tua': '#15803d', hitam: '#111827',
+  kuning: '#eab308', 'kuning tua': '#a16207', merah: '#ef4444', 'merah tua': '#b91c1c',
+};
+
 function edtTplBtn(id, name, img) {
-  const b = el('button', { class: 'edt-tpl', type: 'button', role: 'radio', 'aria-checked': 'false', title: name || id || 'Tanpa template' });
+  const b = el('button', { class: 'edt-tpl', type: 'button', role: 'radio', 'aria-checked': 'false', title: name || id || 'Template' });
   b.dataset.tpl = id || '';
   if (img) b.append(el('img', { src: img, alt: name || '', loading: 'lazy' }));
-  b.append(el('span', {}, (name || 'Tanpa').slice(0, 14)));
-  b.onclick = () => { EDT.uniTpl = id || ''; edtTplRender(); edtPreviewSync(); };
+  b.append(el('span', {}, (name || '').slice(0, 14)));
+  b.onclick = () => {
+    // klik lagi pada template aktif = lepas pilihan
+    EDT.uniTpl = (EDT.uniTpl === (id || '') && id) ? '' : (id || '');
+    edtTplRender();
+    edtPreviewSync();
+  };
   return b;
+}
+
+function edtTplGroup(color, items) {
+  const g = el('div', { class: 'tpl-group' });
+  const hex = TPL_COLOR_HEX[color.toLowerCase()] ||
+    `hsl(${[...color].reduce((a, ch) => a + ch.charCodeAt(0) * 37, 0) % 360} 60% 55%)`;
+  g.append(el('div', { class: 'tpl-group-lbl' },
+    el('i', { style: `background:${hex}` }), color));
+  const row = el('div', { class: 'tpl-group-row' });
+  items.forEach((t) => row.append(edtTplBtn(t.id, t.label, media(`/templates/universal/${encodeURIComponent(t.id)}/file`))));
+  g.append(row);
+  return g;
 }
 
 async function edtTplRender() {
@@ -2071,14 +2094,25 @@ async function edtTplRender() {
     if (!EDT.uniTpls.length) {
       try { EDT.uniTpls = (await api('/templates/universal')).templates || []; } catch { EDT.uniTpls = []; }
     }
-    grid.append(edtTplBtn('', 'Tanpa template'));
-    EDT.uniTpls.forEach((t) =>
-      grid.append(edtTplBtn(t.id, t.name, media(`/templates/universal/${encodeURIComponent(t.id)}/file`))));
+    // kelompokkan per warna: "template abu abu 1" -> warna "abu abu", gaya "1"
+    const groups = new Map();
+    for (const t of EDT.uniTpls) {
+      const stem = (t.name || t.id || '').replace(/\.[a-z]+$/i, '');
+      const m = /^template\s+(.+?)\s+(\d+)$/i.exec(stem);
+      const color = m ? m[1].trim() : 'Lainnya';
+      const style = m ? `#${+m[2]}` : stem.slice(0, 12);
+      if (!groups.has(color)) groups.set(color, []);
+      groups.get(color).push({ id: t.id, label: style, num: m ? +m[2] : 999 });
+    }
+    [...groups.keys()].sort((a, b) => a.localeCompare(b, 'id')).forEach((color) => {
+      const items = groups.get(color).sort((a, b) => a.num - b.num);
+      grid.append(edtTplGroup(color, items));
+    });
+    if (!groups.size) grid.append(el('p', { class: 'hint' }, 'Belum ada template.'));
   } else {
     grid.append(el('p', { class: 'hint' }, 'Template 9:16 tidak tersedia untuk format ini.'));
   }
-  [...grid.children].forEach((c) => {
-    if (!c.dataset || c.dataset.tpl === undefined) return;
+  [...grid.querySelectorAll('.edt-tpl')].forEach((c) => {
     const on = (c.dataset.tpl || '') === EDT.uniTpl;
     c.classList.toggle('on', on);
     c.setAttribute('aria-checked', String(on));
