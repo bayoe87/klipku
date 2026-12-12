@@ -1827,6 +1827,7 @@ function renderEditStrip() {
       EDT.active = c.id;
       edtHeadSync();
       renderEditStrip();
+      edtStripCenter(true);
       edtLoadVideo();
       edtPreviewSync();
       edtThOnClip();
@@ -1859,20 +1860,49 @@ function renderEditStrip() {
   }
   renderClipPanels();
   edtStripCenter();
+  requestAnimationFrame(edtStripFocus);
   box.querySelectorAll('.edt-pick-thumb img').forEach((im) => {
-    if (!im.complete) im.addEventListener('load', edtStripCenter, { once: true });
+    if (!im.complete) im.addEventListener('load', () => { edtStripCenter(); edtStripFocus(); }, { once: true });
   });
 }
 
-function edtStripCenter() {
+function edtStripCenter(smooth) {
   const box = $('edt-strip');
   if (!box) return;
   const on = box.querySelector('.edt-pick.on');
   if (!on) return;
   const r = on.getBoundingClientRect();
   const s = box.getBoundingClientRect();
-  box.scrollTop += (r.top + r.height / 2) - (s.top + s.height / 2);
+  const target = box.scrollTop + (r.top + r.height / 2) - (s.top + s.height / 2);
+  box.scrollTo({ top: target, behavior: smooth ? 'smooth' : 'auto' });
 }
+
+function edtStripFocus() {
+  const box = $('edt-strip');
+  if (!box) return;
+  const s = box.getBoundingClientRect();
+  const mid = s.top + s.height / 2;
+  const half = s.height / 2 || 1;
+  box.querySelectorAll('.edt-pick').forEach((card) => {
+    const r = card.getBoundingClientRect();
+    const d = Math.abs(r.top + r.height / 2 - mid) / half;
+    const sc = Math.max(0.74, 1.22 - d * 0.5);
+    card.style.transform = `scale(${sc.toFixed(3)})`;
+    card.style.zIndex = sc > 1.05 ? '3' : '1';
+    card.classList.toggle('focus', sc > 1.1);
+  });
+}
+
+(function () {
+  const box = $('edt-strip');
+  if (!box) return;
+  let tick = false;
+  box.addEventListener('scroll', () => {
+    if (tick) return;
+    tick = true;
+    requestAnimationFrame(() => { tick = false; edtStripFocus(); });
+  });
+})();
 
 function edtLoadVideo() {
   const c = edtActive();

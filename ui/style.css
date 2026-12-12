@@ -3064,10 +3064,19 @@ html[data-theme="crimson"] #create-presets .nm, html[data-theme="crimson"] #ed-p
 .ez-rp-strip { flex: none; display: flex; flex-direction: column; gap: 6px; min-height: 0; }
 .ez-rp-strip .edt-strip {
   flex: none; height: clamp(180px, 34vh, 360px); overflow-y: auto; overflow-x: hidden;
-  display: flex; flex-direction: row; flex-wrap: wrap; align-content: flex-start; gap: 8px;
+  display: flex; flex-direction: column; align-items: stretch; gap: 8px;
   padding: 2px 4px 8px 2px;
+  scroll-snap-type: y proximity; scrollbar-width: thin;
 }
-.ez-rp-strip .edt-pick { flex: 0 0 100%; width: 100%; }
+.ez-rp-strip .edt-pick {
+  flex: none; width: 100%; scroll-snap-align: center;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+  transform-origin: center center; will-change: transform;
+}
+.ez-rp-strip .edt-pick.focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent) inset, 0 6px 18px rgba(0,0,0,0.35);
+}
 .ez-rp-strip .edt-pick-thumb img { height: 96px; }
 .ez-card {
   display: flex; flex-direction: row; gap: 14px; align-items: stretch;
