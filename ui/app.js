@@ -1948,14 +1948,8 @@ function _bg(elm, url, extraCls) {
 function edtFrameRatioApply() {
   const frame = $('edt-frame');
   if (!frame) return;
-  const r = EDT.frameWH;
-  if (r && r.w && r.h) {
-    frame.style.aspectRatio = `${r.w} / ${r.h}`;
-    frame.style.width = `min(100%, calc(34vh * ${r.w} / ${r.h}))`;
-  } else {
-    frame.style.aspectRatio = '';
-    frame.style.width = '';
-  }
+  frame.style.aspectRatio = '16 / 9';
+  frame.style.width = 'min(100%, 300px)';
 }
 
 function edtPreviewSync() {
