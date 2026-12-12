@@ -3045,6 +3045,7 @@ html[data-theme="crimson"] #create-presets .nm, html[data-theme="crimson"] #ed-p
 .ez-rightcol .edt-frame-wrap { width: 100%; }
 .ez-rightpanel {
   width: 100%; display: flex; flex-direction: column; gap: 10px;
+  max-height: calc(100vh - 24px);
   container-type: inline-size;
   padding: 12px; border-radius: 14px; min-height: 0;
   border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.02);
@@ -3060,10 +3061,10 @@ html[data-theme="crimson"] #create-presets .nm, html[data-theme="crimson"] #ed-p
 .ez-rp-head .seg { flex: none; }
 .ez-rp-head .seg button { padding: 4px 10px; font-size: 11px; }
 .ez-rightpanel .edt-frame-wrap { flex: none; }
-.ez-rp-strip { flex: none; display: flex; flex-direction: column; gap: 6px; min-height: 0; }
+.ez-rp-strip { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
 .ez-rp-strip .edt-strip {
-  flex: none; max-height: 220px; overflow-y: auto; overflow-x: hidden;
-  display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px;
+  flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden;
+  display: flex; flex-direction: row; flex-wrap: wrap; align-content: flex-start; gap: 8px;
   padding: 2px 4px 8px 2px;
 }
 .ez-rp-strip .edt-pick { flex: 0 0 calc(50% - 4px); width: auto; }

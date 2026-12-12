@@ -1858,6 +1858,17 @@ function renderEditStrip() {
     box.append(card);
   }
   renderClipPanels();
+  edtStripCenter();
+}
+
+function edtStripCenter() {
+  const box = $('edt-strip');
+  if (!box) return;
+  const on = box.querySelector('.edt-pick.on');
+  if (!on) return;
+  const r = on.getBoundingClientRect();
+  const s = box.getBoundingClientRect();
+  box.scrollTop += (r.top + r.height / 2) - (s.top + s.height / 2);
 }
 
 function edtLoadVideo() {
