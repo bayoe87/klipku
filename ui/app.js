@@ -1774,12 +1774,11 @@ async function openEdit(sid, clipId) {
     EDT.uniTpl = (fo[EDT.format] || {}).uni_template || '';
   } catch { /* abaikan */ }
   if (!STYLES.length) await loadStyles();
-  $('edt-title').textContent = s.title || s.source_url || 'Edit klip';
-  $('edt-title').title = s.title || s.source_url || '';
+  EDT.sessTitle = s.title || s.source_url || '';
+  EDT.sessDims = s.width && s.height ? `${s.width}×${s.height}` : '';
   const st = $('edt-src-title');
   if (st) { st.textContent = s.title || s.source_url || 'Video sumber'; st.title = st.textContent; }
-  $('edt-meta').textContent = [`${done.length} klip siap`, s.width && `${s.width}×${s.height}`]
-    .filter(Boolean).join(' · ');
+  edtHeadSync();
   show('edit');
   renderEditStrip();
   edtLoadVideo();
@@ -1789,6 +1788,15 @@ async function openEdit(sid, clipId) {
 }
 
 function edtActive() { return EDT.clips.find((c) => c.id === EDT.active) || null; }
+function edtHeadSync() {
+  const c = edtActive();
+  const t = $('edt-title');
+  if (t) { t.textContent = c ? (c.hook_title || `Klip #${c.rank}`) : 'Edit'; t.title = t.textContent; }
+  const m = $('edt-meta');
+  if (m) m.textContent = [EDT.sessTitle, EDT.sessDims,
+    `${EDT.clips.filter((x) => x.status === 'done').length} klip siap`]
+    .filter(Boolean).join(' · ');
+}
 // klip 'done' atau 'failed' yang masih punya file output bisa dipilih & dirender ulang
 function edtClipReady(c) { return !!c && (c.status === 'done' || (c.status === 'failed' && !!c.output_path)); }
 
@@ -1811,6 +1819,7 @@ function renderEditStrip() {
       const v = $('edt-video'); if (v) v.pause();
       const rv = $('edt-result'); if (rv) rv.pause();
       EDT.active = c.id;
+      edtHeadSync();
       renderEditStrip();
       edtLoadVideo();
       edtPreviewSync();
@@ -1822,26 +1831,18 @@ function renderEditStrip() {
       role: 'button', tabindex: '0', title: c.hook_title || '', onclick: pick,
       onkeydown: (ev) => { if (ev.key === 'Enter') pick(); },
     });
-    card.append(el('div', { class: 'edt-pick-t' }, c.hook_title || `Klip #${c.rank}`));
+    const thumbBox = el('div', { class: 'edt-pick-thumb' });
     if (c.status === 'done') {
-      const ver = encodeURIComponent(c.updated_at || '');
-      const pv = el('video', {
-        class: 'edt-pick-vid', src: `${media(`/clips/${c.id}/video`)}&v=${ver}`,
-        poster: `${media(`/clips/${c.id}/thumb`)}&v=${ver}`,
-        preload: 'none', playsinline: true, controls: true,
-      });
-      pv.addEventListener('click', (ev) => ev.stopPropagation());
-      pv.addEventListener('play', () => {
-        if (EDT.active === c.id) return;
-        EDT.active = c.id;
-        box.querySelectorAll('.edt-pick').forEach((n) => n.classList.toggle('on', n === card));
-        edtLoadVideo(); edtPreviewSync(); edtThOnClip(); edtFacesLoad();
-      });
-      card.append(pv);
+      thumbBox.append(el('img', {
+        src: `${media(`/clips/${c.id}/thumb`)}&v=${encodeURIComponent(c.updated_at || '')}`,
+        alt: '', loading: 'lazy',
+      }));
     } else {
-      card.append(el('div', { class: 'edt-pick-ph' },
+      thumbBox.append(el('div', { class: 'edt-pick-ph' },
         { failed: 'Render gagal', rendering: 'Render…', tracking: 'Analisis…', cancelled: 'Batal' }[c.status] || 'Belum siap'));
     }
+    thumbBox.append(el('span', { class: 'edt-pick-title' }, c.hook_title || `Klip #${c.rank}`));
+    card.append(thumbBox);
     card.append(el('div', { class: 'edt-pick-meta' },
       el('span', { class: 'edt-clip-rank' }, `#${c.rank}`),
       /pengisi otomatis/i.test(c.reason || '') ? el('span', { class: 'hint auto-badge' }, 'Otomatis') : null,
@@ -2542,6 +2543,7 @@ async function edtMaybeRestore() {
     // terapkan state tersimpan
     if (d.clip_id && clips.some((x) => x.id === d.clip_id)) {
       EDT.active = d.clip_id;
+      edtHeadSync();
       renderEditStrip();
       edtLoadVideo();
       edtPreviewSync();
@@ -7270,6 +7272,7 @@ function cpPickClip(c) {
   const v = $('edt-video'); if (v) v.pause();
   const rv = $('edt-result'); if (rv) rv.pause();
   EDT.active = c.id;
+  edtHeadSync();
   renderEditStrip();
   edtLoadVideo();
   edtPreviewSync();
