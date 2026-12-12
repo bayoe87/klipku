@@ -3040,9 +3040,8 @@ html[data-theme="crimson"] #create-presets .nm, html[data-theme="crimson"] #ed-p
   border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.02);
   box-sizing: border-box;
 }
-.ez-card.ez-left, .ez-card.ez-thcard {
-  height: 405px; min-height: 405px; max-height: 405px;
-}
+.ez-card.ez-left { height: 470px; min-height: 470px; max-height: 470px; }
+.ez-card.ez-thcard { height: 405px; min-height: 405px; max-height: 405px; }
 .ez-left { flex: 0 0 auto; }
 .ez-thcard { flex: 1; }
 .ez-col { display: flex; flex-direction: column; min-height: 0; min-width: 0; gap: 6px; }
@@ -3221,7 +3220,7 @@ html[data-theme="crimson"] #create-presets .nm, html[data-theme="crimson"] #ed-p
   aspect-ratio: 9 / 16;
 }
 .edt-frame.f-land {
-  width: min(600px, 100%); height: auto; min-height: 0; max-height: none;
+  width: min(720px, 100%); height: auto; min-height: 0; max-height: none;
   aspect-ratio: 16 / 9;
 }
 .edt-frame.f-square {
