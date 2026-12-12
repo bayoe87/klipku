@@ -3065,8 +3065,8 @@ html[data-theme="crimson"] #create-presets .nm, html[data-theme="crimson"] #ed-p
 .ez-rp-strip { flex: none; display: flex; flex-direction: column; gap: 6px; min-height: 0; }
 .ez-rp-strip .edt-strip {
   flex: none; height: clamp(240px, 48vh, 460px); overflow-y: auto; overflow-x: hidden;
-  display: flex; flex-direction: column; align-items: stretch; gap: 6px;
-  padding: 2px 4px 8px 2px;
+  display: flex; flex-direction: column; align-items: stretch; gap: 5px;
+  padding: 2px 4px 6px 2px;
   scroll-snap-type: y proximity; scrollbar-width: thin;
 }
 .ez-rp-strip .edt-pick {
@@ -3078,8 +3078,8 @@ html[data-theme="crimson"] #create-presets .nm, html[data-theme="crimson"] #ed-p
   border-color: var(--accent);
   box-shadow: 0 0 0 1px var(--accent) inset, 0 6px 18px rgba(0,0,0,0.35);
 }
-.ez-rp-strip .edt-pick-thumb img { height: 40px; }
-.ez-rp-strip .edt-pick-thumb .edt-pick-ph { height: 40px; font-size: 8px; }
+.ez-rp-strip .edt-pick-thumb img { height: 34px; }
+.ez-rp-strip .edt-pick-thumb .edt-pick-ph { height: 34px; font-size: 8px; }
 .ez-rp-strip .edt-pick-title { font-size: 9px; padding: 2px 6px 8px; }
 .ez-rp-strip .edt-pick-meta { padding: 2px 6px; gap: 4px; }
 .ez-rp-strip .edt-pick-meta .hint { font-size: 9px; }
