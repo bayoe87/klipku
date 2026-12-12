@@ -3220,6 +3220,14 @@ html[data-theme="crimson"] #create-presets .nm, html[data-theme="crimson"] #ed-p
   width: 190px; height: 338px; min-height: 338px; max-height: 338px;
   aspect-ratio: 9 / 16;
 }
+.edt-frame.f-land {
+  width: min(600px, 100%); height: auto; min-height: 0; max-height: none;
+  aspect-ratio: 16 / 9;
+}
+.edt-frame.f-square {
+  width: auto; height: 338px; min-height: 338px; max-height: 338px;
+  aspect-ratio: 1 / 1;
+}
 .ez-face-slots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .ez-face-slot {
   border: 1px solid rgba(255,255,255,0.09); border-radius: 10px;
@@ -3409,6 +3417,8 @@ html[data-theme="crimson"] #create-presets .nm, html[data-theme="crimson"] #ed-p
   .ez-bottom { height: auto; grid-template-columns: 1fr; }
   .ez-bottom .panel { min-height: 220px; height: auto; }
   .ez-thumb-box canvas, .edt-frame, .ez-result-box video { width: 160px; height: 284px; }
+  .edt-frame.f-land { width: min(284px, 100%); height: auto; }
+  .edt-frame.f-square { width: 284px; height: 284px; }
   .ez-result-box { height: 284px; }
   .ez-thumb-box { height: 284px; }
 }

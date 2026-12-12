@@ -1864,6 +1864,7 @@ function edtLoadVideo() {
 const EDT_FMT_CLS = {
   face916: 'f-face', template916: 'f-tpl', gaming916: 'f-gaming',
   blurbg916: 'f-blur', square: 'f-square', landscape: 'f-land',
+  original: 'f-land',
 };
 const EDT_FMT_TAG = {
   gaming916: 'GAMING', blurbg916: 'BLUR BG', template916: 'TEMPLATE',
