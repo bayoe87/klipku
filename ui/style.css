@@ -3063,7 +3063,7 @@ html[data-theme="crimson"] #create-presets .nm, html[data-theme="crimson"] #ed-p
 .ez-rightpanel .edt-frame-wrap { flex: none; }
 .ez-rp-strip { flex: none; display: flex; flex-direction: column; gap: 6px; min-height: 0; }
 .ez-rp-strip .edt-strip {
-  height: clamp(180px, 34vh, 360px); overflow-y: auto; overflow-x: hidden;
+  flex: none; height: clamp(180px, 34vh, 360px); overflow-y: auto; overflow-x: hidden;
   display: flex; flex-direction: row; flex-wrap: wrap; align-content: flex-start; gap: 8px;
   padding: 2px 4px 8px 2px;
 }
