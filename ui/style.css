@@ -3045,6 +3045,7 @@ html[data-theme="crimson"] #create-presets .nm, html[data-theme="crimson"] #ed-p
 .ez-rightcol .edt-frame-wrap { width: 100%; }
 .ez-rightpanel {
   width: 100%; display: flex; flex-direction: column; gap: 10px;
+  container-type: inline-size;
   padding: 12px; border-radius: 14px; min-height: 0;
   border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.02);
   box-sizing: border-box;
@@ -3052,7 +3053,7 @@ html[data-theme="crimson"] #create-presets .nm, html[data-theme="crimson"] #ed-p
 .ez-rp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex: none; }
 .ez-rp-titles { min-width: 0; flex: 1; }
 .ez-rp-title {
-  font-size: 17px; font-weight: 800; line-height: 1.25; color: var(--text);
+  font-size: 17px; font-size: clamp(13px, 7.2cqw, 24px); font-weight: 800; line-height: 1.25; color: var(--text);
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: box;
   overflow: hidden; word-break: break-word;
 }
