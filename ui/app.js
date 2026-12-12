@@ -1904,31 +1904,29 @@ function edtStripFocus() {
   });
 })();
 
-// Format output: cover-flow vertikal — format terpilih di tengah tampil besar
-function edtFmtCenter(smooth) {
+// Format output: cover-flow — item di bawah mouse tampil besar, lainnya kecil
+function edtFmtMouseFocus(ev) {
   const box = $('edt-format');
   if (!box) return;
-  const on = box.querySelector('button.on');
-  if (!on) return;
-  const r = on.getBoundingClientRect();
-  const s = box.getBoundingClientRect();
-  const target = box.scrollLeft + (r.left + r.width / 2) - (s.left + s.width / 2);
-  box.scrollTo({ left: target, behavior: smooth ? 'smooth' : 'auto' });
-}
-
-function edtFmtFocus() {
-  const box = $('edt-format');
-  if (!box) return;
-  const s = box.getBoundingClientRect();
-  const mid = s.left + s.width / 2;
-  const half = s.width / 2 || 1;
+  const mx = ev.clientX, my = ev.clientY;
   box.querySelectorAll('button').forEach((b) => {
     const r = b.getBoundingClientRect();
-    const d = Math.abs(r.left + r.width / 2 - mid) / half;
-    const sc = Math.max(0.55, 1.12 - d * 0.6);
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    const d = Math.hypot(mx - cx, my - cy) / 140;
+    const sc = Math.max(0.6, 1.22 - d);
     b.style.transform = `scale(${sc.toFixed(3)})`;
-    b.style.zIndex = sc > 0.9 ? '3' : '1';
-    b.classList.toggle('focus', sc > 0.9);
+    b.style.zIndex = sc > 1 ? '3' : '1';
+    b.classList.toggle('focus', sc > 1.05);
+  });
+}
+
+function edtFmtMouseReset() {
+  const box = $('edt-format');
+  if (!box) return;
+  box.querySelectorAll('button').forEach((b) => {
+    b.style.transform = '';
+    b.style.zIndex = '';
+    b.classList.remove('focus');
   });
 }
 
@@ -1936,12 +1934,12 @@ function edtFmtFocus() {
   const box = $('edt-format');
   if (!box) return;
   let tick = false;
-  box.addEventListener('scroll', () => {
+  box.addEventListener('mousemove', (ev) => {
     if (tick) return;
     tick = true;
-    requestAnimationFrame(() => { tick = false; edtFmtFocus(); });
+    requestAnimationFrame(() => { tick = false; edtFmtMouseFocus(ev); });
   });
-  box.addEventListener('click', () => { setTimeout(() => edtFmtCenter(true), 30); });
+  box.addEventListener('mouseleave', edtFmtMouseReset);
 })();
 
 function edtLoadVideo() {
@@ -2088,8 +2086,6 @@ function edtSubOptsSync(st) {
 function edtControlsSync() {
   if (!EDT.sid) return;
   edtFmt.set(EDT.format);
-  edtFmtCenter();
-  requestAnimationFrame(edtFmtFocus);
   $('edt-face').checked = EDT.face;
   $('edt-subs').checked = EDT.subs;
   edtPresetsRender();
