@@ -1446,12 +1446,64 @@ def overlay_graph(graph, wm_idx, clip, words, W, H, work, style, watermark, cap_
     return graph, extra_inputs
 
 
+def _render_original(src: Path, segs: list, out_path: Path, work: Path, job,
+                     on_progress=None) -> Path:
+    """Format 'original': potongan mentah per momen — re-encode ringan tanpa
+    filter/overlay apa pun (tanpa judul, subtitle, branding di dalam video)."""
+    tmp = out_path.with_name(out_path.stem + ".part.mp4")
+    try:
+        if len(segs) == 1:
+            ss, se = segs[0]
+            args = [FFMPEG, "-hide_banner", "-y",
+                    "-ss", f"{ss:.3f}", "-t", f"{max(0.2, se - ss):.3f}", "-i", str(src),
+                    "-map", "0:v:0", "-map", "0:a:0?",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
+                    "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
+                    "-movflags", "+faststart", str(tmp)]
+            job.run(args, cwd=work)
+        else:
+            # multi-segmen: render tiap potongan lalu concat demuxer (stream copy)
+            parts = []
+            for k, (ss, se) in enumerate(segs):
+                p = work / f"orig_{k}.mp4"
+                job.run([FFMPEG, "-hide_banner", "-y",
+                         "-ss", f"{ss:.3f}", "-t", f"{max(0.2, se - ss):.3f}", "-i", str(src),
+                         "-map", "0:v:0", "-map", "0:a:0?",
+                         "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
+                         "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
+                         "-movflags", "+faststart", str(p)], cwd=work)
+                parts.append(p)
+            lst = work / "orig_concat.txt"
+            lst.write_text("".join(f"file '{p.name}'\n" for p in parts), encoding="utf-8")
+            job.run([FFMPEG, "-hide_banner", "-y", "-f", "concat", "-safe", "0",
+                     "-i", str(lst), "-c", "copy", "-movflags", "+faststart", str(tmp)],
+                    cwd=work)
+            for p in parts:
+                p.unlink(missing_ok=True)
+            lst.unlink(missing_ok=True)
+        if not tmp.exists() or tmp.stat().st_size < 1024:
+            raise RuntimeError("potongan original gagal dirender")
+        replace_file(tmp, out_path)
+    except BaseException:
+        tmp.unlink(missing_ok=True)
+        raise
+
+
 def render_clip(src: Path, src_w, src_h, clip: dict, words, out_path: Path, work: Path, job, style=None,
                 analysis=None, watermark=None, on_progress=None, source_dur=None):
     """watermark: {"mode": "off|text|image", "text", "image" (path), "position", "opacity", "size"}"""
     import json
 
     fmt = clip["format"]
+    if fmt == "original":
+        segs0 = clip_segments(clip, source_dur)
+        _render_original(src, segs0, out_path, work, job, on_progress)
+        # thumbnail sederhana dari hasil potongan
+        tj = work / f"thumb_{clip['id']}.jpg"
+        dur0 = sum(max(0.0, e - s) for s, e in segs0)
+        job.run([FFMPEG, "-hide_banner", "-y", "-ss", f"{min(1.5, dur0 / 2):.2f}", "-i", out_path,
+                 "-frames:v", "1", "-vf", "scale=360:-2", "-q:v", "4", tj])
+        return tj
     W, H = (even(src_w), even(src_h)) if fmt == "original" else out_size(fmt, clip["resolution"])
     gc = json.loads(clip.get("gaming_crop") or "{}")
     segs = clip_segments(clip, source_dur)
