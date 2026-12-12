@@ -2901,6 +2901,7 @@ html[data-theme="crimson"] #create-presets .nm, html[data-theme="crimson"] #ed-p
 #view-edit.view.on { display: flex; flex-direction: column; height: auto; max-width: 1280px; overflow-y: auto; overflow-x: hidden; padding-bottom: 28px; gap: 10px; }
 .edv-head { flex: none; }
 .edv-head h1 { margin-bottom: 2px; font-size: 26px; }
+.edv-head { display: none; }
 .edit-strip {
   flex: 1; min-height: 250px; display: flex; flex-direction: row; gap: 14px;
   overflow-x: auto; overflow-y: hidden; padding: 2px 2px 10px;
@@ -3040,7 +3041,7 @@ html[data-theme="crimson"] #create-presets .nm, html[data-theme="crimson"] #ed-p
   border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.02);
   box-sizing: border-box;
 }
-.ez-card.ez-left { height: auto; min-height: 470px; max-height: none; }
+.ez-card.ez-left { height: auto; min-height: 470px; max-height: none; flex-direction: column; }
 .ez-card.ez-thcard { height: 405px; min-height: 405px; max-height: 405px; }
 .ez-left { flex: 0 0 auto; }
 .ez-thcard { flex: 1; }
@@ -3061,9 +3062,22 @@ html[data-theme="crimson"] #create-presets .nm, html[data-theme="crimson"] #ed-p
   scrollbar-width: thin;
 }
 .edt-pick {
-  flex: 0 0 auto; border: 1px solid rgba(255,255,255,0.09); border-radius: 10px;
+  flex: 0 0 300px; width: 300px; border: 1px solid rgba(255,255,255,0.09); border-radius: 10px;
   cursor: pointer; background: rgba(255,255,255,0.03); overflow: hidden;
   display: flex; flex-direction: column; min-width: 0;
+}
+.edt-pick-t {
+  font-size: 12px; font-weight: 700; color: #eef2f8; line-height: 1.3;
+  padding: 7px 9px 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.edt-pick-vid {
+  width: 100%; aspect-ratio: 16 / 9; display: block; background: #000;
+  object-fit: cover;
+}
+.edt-pick-ph {
+  width: 100%; aspect-ratio: 16 / 9; display: flex; align-items: center;
+  justify-content: center; color: var(--faint); font-size: 11px; text-align: center;
+  background: rgba(0,0,0,0.4); padding: 10px;
 }
 .edt-pick:hover { border-color: rgba(255,255,255,0.25); }
 .edt-pick.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; background: rgba(245,158,11,0.08); }
@@ -3116,8 +3130,11 @@ html[data-theme="crimson"] #create-presets .nm, html[data-theme="crimson"] #ed-p
 }
 .ez-left .ez-main { flex: 1; }
 .ez-thcard .ez-opts { flex: 1; width: auto; min-width: 245px; }
-.ez-list { width: 155px; flex: none; max-height: 328px; }
-.ez-list .edt-strip { height: 328px; max-height: 328px; }
+.ez-list { width: auto; flex: none; max-height: none; }
+.ez-list .edt-strip {
+  height: auto; max-height: none; flex-direction: row; overflow-x: auto; overflow-y: hidden;
+  padding: 2px 4px 8px 2px; gap: 10px;
+}
 .ez-thumbcol { width: 190px; flex: none; }
 .ez-thumb-box {
   flex: none; width: 190px; height: 338px; min-height: 338px; max-height: 338px;

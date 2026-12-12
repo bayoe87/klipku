@@ -1807,6 +1807,7 @@ function renderEditStrip() {
   }
   for (const c of EDT.clips) {
     const pick = () => {
+      if (EDT.active === c.id) return;
       const v = $('edt-video'); if (v) v.pause();
       const rv = $('edt-result'); if (rv) rv.pause();
       EDT.active = c.id;
@@ -1821,18 +1822,26 @@ function renderEditStrip() {
       role: 'button', tabindex: '0', title: c.hook_title || '', onclick: pick,
       onkeydown: (ev) => { if (ev.key === 'Enter') pick(); },
     });
-    const thumbBox = el('div', { class: 'edt-pick-thumb' });
+    card.append(el('div', { class: 'edt-pick-t' }, c.hook_title || `Klip #${c.rank}`));
     if (c.status === 'done') {
-      thumbBox.append(el('img', {
-        src: `${media(`/clips/${c.id}/thumb`)}&v=${encodeURIComponent(c.updated_at || '')}`,
-        alt: '', loading: 'lazy',
-      }));
+      const ver = encodeURIComponent(c.updated_at || '');
+      const pv = el('video', {
+        class: 'edt-pick-vid', src: `${media(`/clips/${c.id}/video`)}&v=${ver}`,
+        poster: `${media(`/clips/${c.id}/thumb`)}&v=${ver}`,
+        preload: 'none', playsinline: true, controls: true,
+      });
+      pv.addEventListener('click', (ev) => ev.stopPropagation());
+      pv.addEventListener('play', () => {
+        if (EDT.active === c.id) return;
+        EDT.active = c.id;
+        box.querySelectorAll('.edt-pick').forEach((n) => n.classList.toggle('on', n === card));
+        edtLoadVideo(); edtPreviewSync(); edtThOnClip(); edtFacesLoad();
+      });
+      card.append(pv);
     } else {
-      thumbBox.append(el('div', { class: 'edt-pick-ph' },
+      card.append(el('div', { class: 'edt-pick-ph' },
         { failed: 'Render gagal', rendering: 'Render…', tracking: 'Analisis…', cancelled: 'Batal' }[c.status] || 'Belum siap'));
     }
-    thumbBox.append(el('span', { class: 'edt-pick-title' }, c.hook_title || `Klip #${c.rank}`));
-    card.append(thumbBox);
     card.append(el('div', { class: 'edt-pick-meta' },
       el('span', { class: 'edt-clip-rank' }, `#${c.rank}`),
       /pengisi otomatis/i.test(c.reason || '') ? el('span', { class: 'hint auto-badge' }, 'Otomatis') : null,
