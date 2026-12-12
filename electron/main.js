@@ -107,7 +107,7 @@ function createWindow() {
     height: 760,
     title: 'Crazy Upload',
     backgroundColor: '#070b12',
-    icon: path.join(__dirname, '..', 'ui', 'assets', 'icon-64.png'),
+    icon: path.join(__dirname, '..', 'ui', 'assets', 'icon-256.png'),
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
