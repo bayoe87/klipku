@@ -3055,6 +3055,11 @@ html[data-theme="crimson"] #create-presets .nm, html[data-theme="crimson"] #ed-p
   flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center;
 }
 .ez-main > .panel { flex: none; width: 100%; }
+.ez-sect { margin-top: 12px; }
+.ez-sect-lbl {
+  font-size: 10px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .5px; color: var(--faint); margin-bottom: 6px;
+}
 .edt-strip {
   flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: stretch;
   gap: 8px; overflow-y: auto; overflow-x: hidden; padding: 2px 4px 8px 2px;

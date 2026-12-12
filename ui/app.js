@@ -1878,7 +1878,7 @@ const EDT_FMT_CLS = {
 };
 const EDT_FMT_TAG = {
   gaming916: 'GAMING', blurbg916: 'BLUR BG', template916: 'TEMPLATE',
-  face916: 'FACE 9:16', square: 'SQUARE', landscape: 'LANDSCAPE',
+  face916: 'FACE 9:16', square: 'SQUARE', landscape: 'LANDSCAPE', original: 'ASLI',
 };
 
 function _bg(elm, url, extraCls) {
@@ -1923,13 +1923,17 @@ async function edtTplRender() {
   const grid = $('edt-tpl-grid');
   if (!grid) return;
   grid.innerHTML = '';
-  if (EDT.format === 'template916' || EDT.format === 'square') {
+  // template universal adalah frame 9:16 — hanya tampil untuk format 9:16
+  const TPL_OK = ['template916', 'face916', 'blurbg916', 'gaming916'];
+  if (TPL_OK.includes(EDT.format)) {
     if (!EDT.uniTpls.length) {
       try { EDT.uniTpls = (await api('/templates/universal')).templates || []; } catch { EDT.uniTpls = []; }
     }
     grid.append(edtTplBtn('', 'Tanpa template'));
     EDT.uniTpls.forEach((t) =>
       grid.append(edtTplBtn(t.id, t.name, media(`/templates/universal/${encodeURIComponent(t.id)}/file`))));
+  } else {
+    grid.append(el('p', { class: 'hint' }, 'Template 9:16 tidak tersedia untuk format ini.'));
   }
   [...grid.children].forEach((c) => {
     if (!c.dataset || c.dataset.tpl === undefined) return;

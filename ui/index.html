@@ -510,6 +510,8 @@
           </div>
           <div class="panel" id="edt-p-format">
             <h2><span class="num">1</span>Format output</h2>
+            <div class="ez-sect">
+              <div class="ez-sect-lbl">Ukuran format video</div>
             <div class="formats" id="edt-format" role="radiogroup" aria-label="Format klip">
               <button role="radio" data-v="template916" class="on" aria-checked="true">
                 <svg viewBox="0 0 64 64" aria-hidden="true"><rect class="fr soft" x="20" y="4" width="24" height="56" rx="4"/><rect class="hl" x="14" y="26" width="36" height="14" rx="2"/><circle class="hl" cx="26" cy="12" r="4"/></svg>
@@ -531,6 +533,10 @@
                 <svg viewBox="0 0 64 64" aria-hidden="true"><rect class="fr" x="4" y="18" width="56" height="28" rx="4"/><path class="hl" d="M28 27v10l8-5z"/></svg>
                 <b>Landscape</b><small>Tetap 16:9.</small>
               </button>
+              <button role="radio" data-v="original" aria-checked="false">
+                <svg viewBox="0 0 64 64" aria-hidden="true"><rect class="fr" x="4" y="18" width="56" height="28" rx="4"/><path class="hl" d="M18 18l6 6-6 6M28 30h14"/></svg>
+                <b>Original</b><small>Potongan asli, tanpa overlay.</small>
+              </button>
               <button role="radio" data-v="gaming916" aria-checked="false">
                 <svg viewBox="0 0 64 64" aria-hidden="true"><rect class="fr" x="20" y="4" width="24" height="56" rx="4"/><line class="ln" x1="20" y1="26" x2="44" y2="26"/><circle class="hl" cx="32" cy="15" r="5"/><path class="hl" d="M25 46h14M32 39v14"/></svg>
                 <b>Gaming</b><small>Facecam atas + gameplay.</small>
@@ -539,6 +545,37 @@
             <div class="row gap-l mt wrap">
               <label class="switch"><input type="checkbox" id="edt-face" checked><span class="sw"></span>Ikuti wajah</label>
               <label class="switch"><input type="checkbox" id="edt-subs" checked><span class="sw"></span>Subtitle</label>
+            </div>
+            </div>
+            <div class="ez-sect" id="edt-p-template">
+              <div class="ez-sect-lbl">Template</div>
+              <div class="edt-tpl-scroll" id="edt-tpl-grid"></div>
+              <div class="row wrap gap-s mt">
+                <label class="switch"><input type="checkbox" id="edt-tr-on"><span class="sw"></span>Terjemahan AI</label>
+                <select id="edt-sub-lang" title="Bahasa terjemahan" disabled>
+                  <option value="" selected>Bahasa asli</option>
+                  <option value="id">→ Indonesia</option>
+                  <option value="en">→ Inggris</option>
+                  <option value="ms">→ Melayu</option>
+                  <option value="ja">→ Jepang</option>
+                  <option value="ko">→ Korea</option>
+                </select>
+              </div>
+            </div>
+            <div class="ez-sect" id="edt-p-sub">
+              <div class="ez-sect-lbl">Subtitle</div>
+              <div class="presets compact" id="edt-presets" role="radiogroup" aria-label="Gaya caption"></div>
+              <div class="style-grid">
+                <label class="lbl" for="edt-sub-font">Font subtitle
+                  <select id="edt-sub-font"><option value="">— Ikuti preset —</option></select>
+                </label>
+                <label class="lbl" for="edt-sub-size">Ukuran
+                  <input id="edt-sub-size" type="number" min="20" max="220" step="2" placeholder="preset">
+                </label>
+                <label class="lbl" for="edt-sub-color">Warna
+                  <input id="edt-sub-color" type="color" value="#FFFFFF">
+                </label>
+              </div>
             </div>
           </div>
         </div>
@@ -657,39 +694,6 @@
       </div>
     </div>
 
-    <div class="ez-bottom">
-      <div class="panel" id="edt-p-template">
-        <h2><span class="num">2</span>Template Thumbnail</h2>
-        <div class="edt-tpl-scroll" id="edt-tpl-grid"></div>
-        <div class="row wrap gap-s mt">
-          <label class="switch"><input type="checkbox" id="edt-tr-on"><span class="sw"></span>Terjemahan AI</label>
-          <select id="edt-sub-lang" title="Bahasa terjemahan" disabled>
-            <option value="" selected>Bahasa asli</option>
-            <option value="id">→ Indonesia</option>
-            <option value="en">→ Inggris</option>
-            <option value="ms">→ Melayu</option>
-            <option value="ja">→ Jepang</option>
-            <option value="ko">→ Korea</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="panel">
-        <h2><span class="num">3</span>Subtitle</h2>
-        <div class="presets compact" id="edt-presets" role="radiogroup" aria-label="Gaya caption"></div>
-        <div class="style-grid">
-          <label class="lbl" for="edt-sub-font">Font subtitle
-            <select id="edt-sub-font"><option value="">— Ikuti preset —</option></select>
-          </label>
-          <label class="lbl" for="edt-sub-size">Ukuran
-            <input id="edt-sub-size" type="number" min="20" max="220" step="2" placeholder="preset">
-          </label>
-          <label class="lbl" for="edt-sub-color">Warna
-            <input id="edt-sub-color" type="color" value="#FFFFFF">
-          </label>
-        </div>
-      </div>
-    </div>
   </section>
 
   <!-- S05 + S06 + S09: Studio Editor 4-Tab -->
