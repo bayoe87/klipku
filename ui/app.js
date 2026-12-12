@@ -1912,19 +1912,19 @@ function edtFmtCenter(smooth) {
   if (!on) return;
   const r = on.getBoundingClientRect();
   const s = box.getBoundingClientRect();
-  const target = box.scrollTop + (r.top + r.height / 2) - (s.top + s.height / 2);
-  box.scrollTo({ top: target, behavior: smooth ? 'smooth' : 'auto' });
+  const target = box.scrollLeft + (r.left + r.width / 2) - (s.left + s.width / 2);
+  box.scrollTo({ left: target, behavior: smooth ? 'smooth' : 'auto' });
 }
 
 function edtFmtFocus() {
   const box = $('edt-format');
   if (!box) return;
   const s = box.getBoundingClientRect();
-  const mid = s.top + s.height / 2;
-  const half = s.height / 2 || 1;
+  const mid = s.left + s.width / 2;
+  const half = s.width / 2 || 1;
   box.querySelectorAll('button').forEach((b) => {
     const r = b.getBoundingClientRect();
-    const d = Math.abs(r.top + r.height / 2 - mid) / half;
+    const d = Math.abs(r.left + r.width / 2 - mid) / half;
     const sc = Math.max(0.55, 1.12 - d * 0.6);
     b.style.transform = `scale(${sc.toFixed(3)})`;
     b.style.zIndex = sc > 0.9 ? '3' : '1';
