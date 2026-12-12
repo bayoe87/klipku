@@ -13,7 +13,7 @@ from pathlib import Path
 import db
 import fetch
 import keys
-from config import DATA, FFPROBE
+from config import DATA, DEFAULT_OUTPUT, FFPROBE
 from proc import Cancelled, Job
 
 _jobs: dict = {}
@@ -65,6 +65,23 @@ def _tr_text(tr: dict) -> str:
         return " ".join(str(w.get("w") or w.get("word") or "") for w in words).strip()
     segs = tr.get("segments") or []
     return " ".join(str(s.get("text") or "") for s in segs).strip()
+
+
+def _pipeline_cache(url: str, src=None, meta: dict | None = None, tr: dict | None = None):
+    """Daftarkan video/transkrip ke cache global pipeline (.cache_videos)
+    agar sesi 'Buat klip' berikutnya tidak mengunduh/mentranskrip ulang."""
+    try:
+        import pipeline
+        outdir = db.get_settings().get("output_dir") or DEFAULT_OUTPUT
+        if src is not None:
+            pipeline._cache_store(outdir, url, Path(src), {
+                "title": (meta or {}).get("title") or "",
+                "channel": (meta or {}).get("channel") or "",
+                "heatmap": (meta or {}).get("heatmap") or [], "url": url})
+        if tr is not None:
+            pipeline._cache_store_tr(outdir, url, tr)
+    except Exception:  # noqa: BLE001
+        pass  # cache opsional
 
 
 def _ensure_audio(url, work, job, ev):
@@ -127,6 +144,7 @@ def _work(jid, kind, url, opts):
                             "channel": meta.get("channel"),
                             "file": str(meta["path"]),
                             "size_mb": round(meta["path"].stat().st_size / 1e6, 1)}
+            _pipeline_cache(url, meta["path"], meta)
         elif kind == "full":
             # DOWNLOAD MOMEN: video penuh -> transkrip -> deteksi momen (satu job)
             meta = fetch.download(url, work, "1080p", job, ev,
@@ -151,6 +169,7 @@ def _work(jid, kind, url, opts):
                 "score": c.get("score_total"),
                 "reason": c.get("reason") or "",
             } for c in (found or [])]
+            _pipeline_cache(url, src, meta, tr)
             st["result"] = {"ok": True, "title": meta.get("title"),
                             "channel": meta.get("channel"),
                             "file": str(src),
@@ -166,6 +185,7 @@ def _work(jid, kind, url, opts):
             dur = float((meta or {}).get("duration") or 0) or _probe_duration(audio)
             if kind == "transcribe":
                 tr = _ensure_transcript(url, work, job, ev, language)
+                _pipeline_cache(url, tr=tr)
                 st["result"] = {"ok": True, "title": (meta or {}).get("title"),
                                 "channel": (meta or {}).get("channel"),
                                 "duration": dur,
@@ -175,6 +195,7 @@ def _work(jid, kind, url, opts):
                                 "file": str(work / "transcript.json")}
             else:  # moments
                 tr = _ensure_transcript(url, work, job, ev, language)
+                _pipeline_cache(url, tr=tr)
                 heatmap = (meta or {}).get("heatmap") or []
                 st_g = db.get_settings()
                 provider = st_g.get("provider") or "groq"

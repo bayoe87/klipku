@@ -864,6 +864,11 @@ function toolResultNode(st) {
         `${i + 1}. ${fmtToolTime(m.start_s)}–${fmtToolTime(m.end_s)}  ${m.title || '(tanpa judul)'}${m.score != null ? `  · skor ${m.score}` : ''}`));
     });
     box.append(ul);
+    box.append(el('button', {
+      class: 'primary sm mt-s', type: 'button',
+      title: 'Buat sesi klip dari link di kotak — video & transkrip memakai cache, tanpa unduh ulang',
+      onclick: () => { const b = $('run'); if (b) b.click(); },
+    }, 'Buat klip dari video ini →'));
   } else if (st.kind === 'transcribe') {
     box.append(el('div', {}, `Transkrip selesai: ${r.words} kata · ${fmtToolTime(r.duration)} · bahasa ${r.language || '-'}`));
     if (r.text) box.append(el('pre', { class: 'tool-text' }, r.text.slice(0, 3000)));
