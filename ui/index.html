@@ -497,10 +497,6 @@
 
     <div class="ez-split">
       <div class="ez-col ez-leftcol">
-          <div class="ez-col ez-list">
-            <div class="ez-col-h">Klips</div>
-            <div class="edt-strip" id="edt-strip"></div>
-          </div>
           <div class="panel" id="edt-p-format">
             <h2><span class="num">1</span>Format output</h2>
             <div class="ez-sect">
@@ -665,9 +661,25 @@
       </div>
 
       <div class="ez-col ez-rightcol">
-        <div class="edt-frame-wrap">
-          <div class="edt-frame f-face" id="edt-frame">
-            <video id="edt-video" controls playsinline preload="metadata"></video>
+        <div class="ez-rightpanel">
+          <div class="ez-rp-head">
+            <div class="ez-rp-titles">
+              <div class="ez-rp-title" id="edt-big-title">—</div>
+              <div class="ez-rp-sub" id="edt-big-sub"></div>
+            </div>
+            <div class="seg" id="edt-src-mode" role="group" aria-label="Sumber preview">
+              <button type="button" data-m="src" class="on">Video Asli</button>
+              <button type="button" data-m="clip">Klip</button>
+            </div>
+          </div>
+          <div class="edt-frame-wrap">
+            <div class="edt-frame f-face" id="edt-frame">
+              <video id="edt-video" controls playsinline preload="metadata"></video>
+            </div>
+          </div>
+          <div class="ez-rp-strip">
+            <div class="ez-col-h">Klips</div>
+            <div class="edt-strip" id="edt-strip"></div>
           </div>
         </div>
       </div>

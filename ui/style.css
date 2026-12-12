@@ -3043,6 +3043,31 @@ html[data-theme="crimson"] #create-presets .nm, html[data-theme="crimson"] #ed-p
   min-height: 300px; padding: 8px 0;
 }
 .ez-rightcol .edt-frame-wrap { width: 100%; }
+.ez-rightpanel {
+  width: 100%; display: flex; flex-direction: column; gap: 10px;
+  padding: 12px; border-radius: 14px; min-height: 0;
+  border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.02);
+  box-sizing: border-box;
+}
+.ez-rp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex: none; }
+.ez-rp-titles { min-width: 0; flex: 1; }
+.ez-rp-title {
+  font-size: 17px; font-weight: 800; line-height: 1.25; color: var(--text);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: box;
+  overflow: hidden; word-break: break-word;
+}
+.ez-rp-sub { font-size: 11px; color: var(--faint); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ez-rp-head .seg { flex: none; }
+.ez-rp-head .seg button { padding: 4px 10px; font-size: 11px; }
+.ez-rightpanel .edt-frame-wrap { flex: none; }
+.ez-rp-strip { flex: none; display: flex; flex-direction: column; gap: 6px; min-height: 0; }
+.ez-rp-strip .edt-strip {
+  flex: none; max-height: 220px; overflow-y: auto; overflow-x: hidden;
+  display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px;
+  padding: 2px 4px 8px 2px;
+}
+.ez-rp-strip .edt-pick { flex: 0 0 calc(50% - 4px); width: auto; }
+.ez-rp-strip .edt-pick-thumb img { height: 72px; }
 .ez-card {
   display: flex; flex-direction: row; gap: 14px; align-items: stretch;
   padding: 12px; border-radius: 14px; min-height: 0; min-width: 0;
