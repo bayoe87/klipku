@@ -245,6 +245,15 @@ def run(kind: str, url: str, opts: dict | None = None) -> str:
     return jid
 
 
+def list_jobs(limit: int = 10) -> list:
+    with _lock:
+        rows = sorted(_jobs.values(), key=lambda v: v.get("created", 0), reverse=True)[:limit]
+        return [{"id": v["id"], "kind": v["kind"], "status": v["status"],
+                 "stage": v.get("stage"), "pct": v.get("pct"), "error": v.get("error"),
+                 "created": v.get("created"),
+                 "log_tail": (v.get("log") or [])[-5:]} for v in rows]
+
+
 def get(jid: str) -> dict | None:
     with _lock:
         st = _jobs.get(jid)

@@ -2052,6 +2052,11 @@ def tool_start(kind: str, body: ToolIn):
     return {"job": jid}
 
 
+@app.get("/api/tools")
+def tool_list():
+    return {"jobs": tools.list_jobs()}
+
+
 @app.get("/api/tools/{jid}")
 def tool_status(jid: str):
     st = tools.get(jid)
