@@ -232,7 +232,10 @@ def _work(jid, kind, url, opts):
 def run(kind: str, url: str, opts: dict | None = None) -> str:
     jid = uuid.uuid4().hex[:12]
     with _lock:
-        # buang job lama yang sudah selesai agar memori tidak membengkak
+        # hanya 1 job tools yang berjalan: job baru menggantikan yang lama
+        for old in list(_jobs.values()):
+            if old["status"] == "running" and old.get("job"):
+                old["job"].cancel()
         done = [k for k, v in _jobs.items()
                 if v["status"] in ("done", "error", "cancelled")]
         for k in done[:-MAX_JOBS]:
