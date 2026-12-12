@@ -1904,6 +1904,46 @@ function edtStripFocus() {
   });
 })();
 
+// Format output: cover-flow vertikal — format terpilih di tengah tampil besar
+function edtFmtCenter(smooth) {
+  const box = $('edt-format');
+  if (!box) return;
+  const on = box.querySelector('button.on');
+  if (!on) return;
+  const r = on.getBoundingClientRect();
+  const s = box.getBoundingClientRect();
+  const target = box.scrollTop + (r.top + r.height / 2) - (s.top + s.height / 2);
+  box.scrollTo({ top: target, behavior: smooth ? 'smooth' : 'auto' });
+}
+
+function edtFmtFocus() {
+  const box = $('edt-format');
+  if (!box) return;
+  const s = box.getBoundingClientRect();
+  const mid = s.top + s.height / 2;
+  const half = s.height / 2 || 1;
+  box.querySelectorAll('button').forEach((b) => {
+    const r = b.getBoundingClientRect();
+    const d = Math.abs(r.top + r.height / 2 - mid) / half;
+    const sc = Math.max(0.55, 1.12 - d * 0.6);
+    b.style.transform = `scale(${sc.toFixed(3)})`;
+    b.style.zIndex = sc > 0.9 ? '3' : '1';
+    b.classList.toggle('focus', sc > 0.9);
+  });
+}
+
+(function () {
+  const box = $('edt-format');
+  if (!box) return;
+  let tick = false;
+  box.addEventListener('scroll', () => {
+    if (tick) return;
+    tick = true;
+    requestAnimationFrame(() => { tick = false; edtFmtFocus(); });
+  });
+  box.addEventListener('click', () => { setTimeout(() => edtFmtCenter(true), 30); });
+})();
+
 function edtLoadVideo() {
   const c = edtActive();
   const v = $('edt-video');
@@ -2048,6 +2088,8 @@ function edtSubOptsSync(st) {
 function edtControlsSync() {
   if (!EDT.sid) return;
   edtFmt.set(EDT.format);
+  edtFmtCenter();
+  requestAnimationFrame(edtFmtFocus);
   $('edt-face').checked = EDT.face;
   $('edt-subs').checked = EDT.subs;
   edtPresetsRender();
