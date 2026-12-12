@@ -2044,6 +2044,7 @@ function edtSegPick(id, fn) {
 }
 edtSegPick('edt-people', (v) => { EDT.people = Math.min(4, Math.max(2, +v || 2)); edtPreviewSync(); });
 edtSegPick('edt-blur', (v) => { EDT.blurLv = Math.min(48, Math.max(2, +v || 20)); edtPreviewSync(); });
+edtFeatSync();
 $('edt-tr-on').addEventListener('change', () => { $('edt-sub-lang').disabled = !$('edt-tr-on').checked; });
 $('edt-sub-lang').disabled = true;
 ['edt-sub-font', 'edt-sub-size', 'edt-sub-color'].forEach((id) => {
