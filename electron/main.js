@@ -7,6 +7,11 @@ const net = require('net');
 const path = require('path');
 const fs = require('fs');
 
+// Nama aplikasi untuk taskbar, notifikasi Windows, dan About —
+// tanpa ini mode dev (npm start) menampilkan "Electron".
+app.setName('Crazy Upload');
+app.setAppUserModelId('com.crazyupload.app');
+
 let backend = null;
 let backendInfo = null;
 let lastLog = [];
