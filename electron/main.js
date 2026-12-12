@@ -165,7 +165,7 @@ ipcMain.handle('power:release', () => {
 ipcMain.handle('notify:show', (_e, title, body) => {
   try {
     if (!Notification.isSupported()) return false;
-    const n = new Notification({ title: String(title || 'Klipku'), body: String(body || '') });
+    const n = new Notification({ title: String(title || 'Crazy Upload'), body: String(body || '') });
     n.on('click', () => { if (mainWin) { if (mainWin.isMinimized()) mainWin.restore(); mainWin.focus(); } });
     n.show();
     return true;

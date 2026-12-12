@@ -1149,14 +1149,14 @@ function autoNotifyCheck(d) {
   const title = d.title || d.source_url || 'Video';
   if (d.stage === 'done') {
     const msg = `${sum.ready ?? '?'} siap upload, ${sum.review ?? '?'} perlu dicek, ${sum.failed ?? '?'} gagal`;
-    if (window.klipku && klipku.notify) klipku.notify('Klipku — Selesai', `${title}: ${msg}`);
-    else if (window.Notification) { try { new Notification('Klipku — Selesai', { body: `${title}: ${msg}` }); } catch {} }
+    if (window.klipku && klipku.notify) klipku.notify('Crazy Upload — Selesai', `${title}: ${msg}`);
+    else if (window.Notification) { try { new Notification('Crazy Upload — Selesai', { body: `${title}: ${msg}` }); } catch {} }
     _beep(880, 0.18); _beep(1174, 0.28, 'sine', 0.18, 0.18);
     toast(`Mode otomatis selesai — ${msg}.`);
   } else if (d.stage === 'error') {
     const msg = String(d.error || 'kesalahan tidak diketahui').slice(0, 140);
-    if (window.klipku && klipku.notify) klipku.notify('Klipku — Gagal', `${title}: ${msg}`);
-    else if (window.Notification) { try { new Notification('Klipku — Gagal', { body: `${title}: ${msg}` }); } catch {} }
+    if (window.klipku && klipku.notify) klipku.notify('Crazy Upload — Gagal', `${title}: ${msg}`);
+    else if (window.Notification) { try { new Notification('Crazy Upload — Gagal', { body: `${title}: ${msg}` }); } catch {} }
     _beep(220, 0.4, 'sawtooth', 0.12); _beep(180, 0.4, 'sawtooth', 0.12, 0.15);
   }
 };
