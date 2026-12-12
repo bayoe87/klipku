@@ -504,6 +504,39 @@
               <video id="edt-video" controls playsinline preload="metadata"></video>
             </div>
           </div>
+          <div class="panel" id="edt-p-format">
+            <h2><span class="num">1</span>Format output</h2>
+            <div class="formats" id="edt-format" role="radiogroup" aria-label="Format klip">
+              <button role="radio" data-v="template916" class="on" aria-checked="true">
+                <svg viewBox="0 0 64 64" aria-hidden="true"><rect class="fr soft" x="20" y="4" width="24" height="56" rx="4"/><rect class="hl" x="14" y="26" width="36" height="14" rx="2"/><circle class="hl" cx="26" cy="12" r="4"/></svg>
+                <b>Template Frame</b><small>Video 16:9 + bingkai &amp; branding.</small>
+              </button>
+              <button role="radio" data-v="square" aria-checked="false">
+                <svg viewBox="0 0 64 64" aria-hidden="true"><rect class="fr" x="12" y="12" width="40" height="40" rx="4"/><circle class="hl" cx="32" cy="28" r="6"/></svg>
+                <b>Square</b><small>Kotak 1:1.</small>
+              </button>
+              <button role="radio" data-v="face916" aria-checked="false">
+                <svg viewBox="0 0 64 64" aria-hidden="true"><rect class="fr" x="20" y="4" width="24" height="56" rx="4"/><circle class="hl" cx="32" cy="24" r="7"/><path class="hl" d="M22 44c3-7 17-7 20 0"/></svg>
+                <b>9:16</b><small>Face · ikut wajah · 2 orang split.</small>
+              </button>
+              <button role="radio" data-v="blurbg916" aria-checked="false">
+                <svg viewBox="0 0 64 64" aria-hidden="true"><rect class="fr soft" x="20" y="4" width="24" height="56" rx="4"/><rect class="hl" x="14" y="24" width="36" height="16" rx="2"/></svg>
+                <b>Blur BG</b><small>Video utuh, latar blur.</small>
+              </button>
+              <button role="radio" data-v="landscape" aria-checked="false">
+                <svg viewBox="0 0 64 64" aria-hidden="true"><rect class="fr" x="4" y="18" width="56" height="28" rx="4"/><path class="hl" d="M28 27v10l8-5z"/></svg>
+                <b>Landscape</b><small>Tetap 16:9.</small>
+              </button>
+              <button role="radio" data-v="gaming916" aria-checked="false">
+                <svg viewBox="0 0 64 64" aria-hidden="true"><rect class="fr" x="20" y="4" width="24" height="56" rx="4"/><line class="ln" x1="20" y1="26" x2="44" y2="26"/><circle class="hl" cx="32" cy="15" r="5"/><path class="hl" d="M25 46h14M32 39v14"/></svg>
+                <b>Gaming</b><small>Facecam atas + gameplay.</small>
+              </button>
+            </div>
+            <div class="row gap-l mt wrap">
+              <label class="switch"><input type="checkbox" id="edt-face" checked><span class="sw"></span>Ikuti wajah</label>
+              <label class="switch"><input type="checkbox" id="edt-subs" checked><span class="sw"></span>Subtitle</label>
+            </div>
+          </div>
         </div>
 
         <div class="ez-col ez-list">
@@ -626,40 +659,6 @@
     </div>
 
     <div class="ez-bottom">
-      <div class="panel" id="edt-p-format">
-        <h2><span class="num">1</span>Format output</h2>
-        <div class="formats" id="edt-format" role="radiogroup" aria-label="Format klip">
-          <button role="radio" data-v="template916" class="on" aria-checked="true">
-            <svg viewBox="0 0 64 64" aria-hidden="true"><rect class="fr soft" x="20" y="4" width="24" height="56" rx="4"/><rect class="hl" x="14" y="26" width="36" height="14" rx="2"/><circle class="hl" cx="26" cy="12" r="4"/></svg>
-            <b>Template Frame</b><small>Video 16:9 + bingkai &amp; branding.</small>
-          </button>
-          <button role="radio" data-v="square" aria-checked="false">
-            <svg viewBox="0 0 64 64" aria-hidden="true"><rect class="fr" x="12" y="12" width="40" height="40" rx="4"/><circle class="hl" cx="32" cy="28" r="6"/></svg>
-            <b>Square</b><small>Kotak 1:1.</small>
-          </button>
-          <button role="radio" data-v="face916" aria-checked="false">
-            <svg viewBox="0 0 64 64" aria-hidden="true"><rect class="fr" x="20" y="4" width="24" height="56" rx="4"/><circle class="hl" cx="32" cy="24" r="7"/><path class="hl" d="M22 44c3-7 17-7 20 0"/></svg>
-            <b>9:16</b><small>Face · ikut wajah · 2 orang split.</small>
-          </button>
-          <button role="radio" data-v="blurbg916" aria-checked="false">
-            <svg viewBox="0 0 64 64" aria-hidden="true"><rect class="fr soft" x="20" y="4" width="24" height="56" rx="4"/><rect class="hl" x="14" y="24" width="36" height="16" rx="2"/></svg>
-            <b>Blur BG</b><small>Video utuh, latar blur.</small>
-          </button>
-          <button role="radio" data-v="landscape" aria-checked="false">
-            <svg viewBox="0 0 64 64" aria-hidden="true"><rect class="fr" x="4" y="18" width="56" height="28" rx="4"/><path class="hl" d="M28 27v10l8-5z"/></svg>
-            <b>Landscape</b><small>Tetap 16:9.</small>
-          </button>
-          <button role="radio" data-v="gaming916" aria-checked="false">
-            <svg viewBox="0 0 64 64" aria-hidden="true"><rect class="fr" x="20" y="4" width="24" height="56" rx="4"/><line class="ln" x1="20" y1="26" x2="44" y2="26"/><circle class="hl" cx="32" cy="15" r="5"/><path class="hl" d="M25 46h14M32 39v14"/></svg>
-            <b>Gaming</b><small>Facecam atas + gameplay.</small>
-          </button>
-        </div>
-        <div class="row gap-l mt wrap">
-          <label class="switch"><input type="checkbox" id="edt-face" checked><span class="sw"></span>Ikuti wajah</label>
-          <label class="switch"><input type="checkbox" id="edt-subs" checked><span class="sw"></span>Subtitle</label>
-        </div>
-      </div>
-
       <div class="panel" id="edt-p-template">
         <h2><span class="num">2</span>Template Thumbnail</h2>
         <div class="edt-tpl-scroll" id="edt-tpl-grid"></div>
